@@ -321,6 +321,77 @@ mkdir D:\msSQLdb\SQLTemp</code></pre>
 </script></section>
 </section><!--end block-->
 
+<section><!--start block-->
+<section data-markdown><script type="text/template">
+# Connect SQL Server with TCP/IP Port 
+</script></section>
+<section data-markdown><script type="text/template">
+## Setting up TCP/IP Port
+- 在**開始**上方按滑鼠右鍵 ≫ 電腦管理 ≫ 服務與應用程式 ≫ SQL Server 組態管理員 ≫ SQL Server 網路組態 
+≫ 安裝時你命名的 SQL Server ≫ 啟用 TCP/IP
+![](/images/db/tcpPort.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## 開啟防火牆(1/7)
+- 開啟**防火牆與網路保護** ≫ 進階設定 ≫ 輸入規則≫ 新增規則
+![](/images/db/firewall.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## 開啟防火牆(2/7)
+- 規則類型 ≫ 連接埠
+![](/images/db/firewall2.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## 開啟防火牆(3/7)
+- 通訊協定及連接埠 ≫ 特定本機連接埠輸入 1433
+![](/images/db/firewall3.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## 開啟防火牆(4/7)
+- 點選**允許安全連線**
+![](/images/db/firewall4.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## 開啟防火牆(5/7)
+- 依照自己想要開放網路的區域點選項目中的選項
+![](/images/db/firewall5.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## 開啟防火牆(6/7)
+- 為這個開放防火牆的網路命名一個名稱
+![](/images/db/firewall6.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## 開啟防火牆(7/7)
+- 防火牆輸入規則內擁有一個新的 SQL Server TCP Port 規則
+![](/images/db/firewall7.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## Connect to TCP Port(1/3)
+- 開啟 cmd 命令提示列 ≫ 輸入 **ipconfig /all** 找尋你的 IP 位址
+![](/images/db/ipconfig.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## Connect to TCP Port(2/3)
+- 開啟 SQL Server Management Studio ≫ 輸入你的 IP 位址
+![](/images/db/tcpip.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## Connect to TCP Port(3/3)
+- 連結到 SQL Serever 內部的資料庫
+![](/images/db/tcpip2.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## Connect with HeidiSQL(1/2)
+- 選取**Microsoft SQL Server(TCP/IP)** ≫ 輸入你的 IP 位址
+![](/images/db/heidiTCP.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## Connect with HeidiSQL(2/2)
+- 使用 HeidiSQL 透過 TCP/IP 位址連結 Microsoft SQL Server
+![](/images/db/heidiTCP2.png)
+</script></section>
+</section><!--end block-->
 </div>
 </div>
 
