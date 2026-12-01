@@ -6,36 +6,8 @@
 
 <title>資訊系統的應用</title>
 
-<meta name="description" content="Management Information System">
-<meta name="author" content="Elvis Hsieh">
-
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
-
-<link rel="stylesheet" href="/revealjs/dist/reset.css">
-<link rel="stylesheet" href="/revealjs/dist/reveal.css">
-<link rel="stylesheet" href="/revealjs/dist/theme/black.css" id="theme">
-<link rel="stylesheet" href="/revealjs/plugin/chalkboard/style.css">
-<link rel="stylesheet" href="/revealjs/plugin/customcontrols/style.css">
-<link rel="stylesheet" href="/css/custom4revealjs.css">
-<!-- Code syntax highlighting -->
-<link rel="stylesheet" href="/highlightjs/styles/monokai.min.css">   
-<link rel="stylesheet" href="/css/style4font.css">
-<!-- Printing and PDF exports -->
-<script>
-var link = document.createElement( 'link' );
-link.rel = 'stylesheet';
-link.type = 'text/css';
-link.href = window.location.search.match( /revealjs/print-pdf/gi ) ? '/revealjs/dist/print/pdf.css' : '/revealjs/dist/print/paper.css';
-document.getElementsByTagName( 'head' )[0].appendChild( link );
-</script>
-
-
-<!--[if lt IE 9]>
-<script src="reveal-js/lib/js/html5shiv.js"></script>
-<![endif]-->
+<meta name="description" content="Introduction to System Analysis and Design">
+<script src="/js/includeTemplate.js"></script>
 
 </head>
 
@@ -43,181 +15,62 @@ document.getElementsByTagName( 'head' )[0].appendChild( link );
 
 <div class="reveal">
 
-    <!-- 每一個 section element inside of this container is displayed as a slide -->
-    <div class="slides">
+<!-- 每一個 section element inside of this container is displayed as a slide -->
+<div class="slides">
 
-            <section>
-                    <section>
-                        <h2>系統構建前之管控</h2>
-                        <ul>
-                            <li class="fragment">目的：確保資訊系統能符合使用者的需求</li>
-                            <li class="fragment">定義系統的目標與限制及建立一指導機構以管控整個計畫的進行</li>
-                            <li class="fragment">及早瞭解其顧客及組織內部對資訊的需求</li>
-                            <li class="fragment">明訂評估資訊系統績效之標準</li>
-                            <li class="fragment">設定資訊系統的設計與操作標準</li>
-                            <li class="fragment">定義一個可接受的測試程式</li>
-                            <li class="fragment">需定期加以檢討，以確保系統符合標準</li>
-                            <li class="fragment">建立一維護及修改與擴張資訊系統的程序</li>
-                        </ul>
-                    </section>
-                    <section>
-                        <h2>系統構建後之管控(1/2)</h2>
-                        <ul>
-                            <li class="fragment">目的：保護系統的安全與確保績效</li>
-                            <li class="fragment">組織結構方面：針對其個別的工作領域來維持或發展，各司其職</li>
-                            <li class="fragment">應用軟體/程式館方面：檔案與軟體的管理與保存，宜備份在機房以外的地點</li>
-                            <li class="fragment">設備維護方面：執行維修任務、及監督電腦執行的績效</li>
-                            <li class="fragment">環境控制與設施的安全方面：</li>
-                            <ul>
-                                <li class="fragment">清潔、溫度、濕度</li>
-                                <li class="fragment">不斷電系統(UPS)、穩壓器</li>
-                                <li class="fragment">保全，如電腦房上鎖、或重要資料上鎖</li>
-                            </ul>
-                        </ul>
-                    </section>
-                   <section>
-                        <h2>系統構建後之管控(2/2)</h2>
-                        <ul>
-                            <li class="fragment">災難計劃</li>
-                            <ul>
-                                <li class="fragment"><b>緊急計劃：</b>主要是降低災難的影響，優先考慮員工的安全，可採用警鈴、緊急照明、逃生設施、消防設備等</li>
-                                <li class="fragment"><b>備份計劃：</b>如何在災難後能繼續發揮功能直到回復運作為止</li>
-                                <li class="fragment"><b>重要紀錄辨識計劃：</b>辨識出重要的資料檔，並指出保存備份地點</li>
-                                <li class="fragment"><b>復原計劃：</b>使資訊系統能短時間重新組合，如替換設備等方案</li>
-                            </ul>
-                        </ul>
-                    </section>
-                    </section>
-                    <section>
-                        <h2>確保資訊系統品質</h2>
-                        <ul>
-                            <li class="fragment"><b>適當的應用系統開發工具：</b>要能夠提供有條不紊、完整的開發流程</li>
-                            <li class="fragment"><b>資源分配：</b>需考量系統成本、開發時間及指派執行專案的員工</li>
-                            <li class="fragment"><b>軟體績效：</b>可透過問卷調查，了解系統建置後使用的狀況</li>
-                        </ul>
-                    </section>
-                
-    </div>
+<section>
+<section>
+<h2>系統構建前之管控</h2>
+<ul>
+<li class="fragment">目的：確保資訊系統能符合使用者的需求</li>
+<li class="fragment">定義系統的目標與限制及建立一指導機構以管控整個計畫的進行</li>
+<li class="fragment">及早瞭解其顧客及組織內部對資訊的需求</li>
+<li class="fragment">明訂評估資訊系統績效之標準</li>
+<li class="fragment">設定資訊系統的設計與操作標準</li>
+<li class="fragment">定義一個可接受的測試程式</li>
+<li class="fragment">需定期加以檢討，以確保系統符合標準</li>
+<li class="fragment">建立一維護及修改與擴張資訊系統的程序</li>
+</ul>
+</section>
+<section>
+<h2>系統構建後之管控(1/2)</h2>
+<ul>
+<li class="fragment">目的：保護系統的安全與確保績效</li>
+<li class="fragment">組織結構方面：針對其個別的工作領域來維持或發展，各司其職</li>
+<li class="fragment">應用軟體/程式館方面：檔案與軟體的管理與保存，宜備份在機房以外的地點</li>
+<li class="fragment">設備維護方面：執行維修任務、及監督電腦執行的績效</li>
+<li class="fragment">環境控制與設施的安全方面：</li>
+<ul>
+<li class="fragment">清潔、溫度、濕度</li>
+<li class="fragment">不斷電系統(UPS)、穩壓器</li>
+<li class="fragment">保全，如電腦房上鎖、或重要資料上鎖</li>
+</ul>
+</ul>
+</section>
+<section>
+<h2>系統構建後之管控(2/2)</h2>
+<ul>
+<li class="fragment">災難計劃</li>
+<ul>
+<li class="fragment"><b>緊急計劃：</b>主要是降低災難的影響，優先考慮員工的安全，可採用警鈴、緊急照明、逃生設施、消防設備等</li>
+<li class="fragment"><b>備份計劃：</b>如何在災難後能繼續發揮功能直到回復運作為止</li>
+<li class="fragment"><b>重要紀錄辨識計劃：</b>辨識出重要的資料檔，並指出保存備份地點</li>
+<li class="fragment"><b>復原計劃：</b>使資訊系統能短時間重新組合，如替換設備等方案</li>
+</ul>
+</ul>
+</section>
+</section>
+<section>
+<h2>確保資訊系統品質</h2>
+<ul>
+<li class="fragment"><b>適當的應用系統開發工具：</b>要能夠提供有條不紊、完整的開發流程</li>
+<li class="fragment"><b>資源分配：</b>需考量系統成本、開發時間及指派執行專案的員工</li>
+<li class="fragment"><b>軟體績效：</b>可透過問卷調查，了解系統建置後使用的狀況</li>
+</ul>
+</section>
+
 </div>
-
-<script src="/revealjs/lib/js/head.min.js"></script>
-<script src="/revealjs/dist/reveal.js"></script>
-<script src="/revealjs/plugin/zoom/zoom.js"></script>
-<script src="/revealjs/plugin/notes/notes.js"></script>
-<script src="/revealjs/plugin/search/search.js"></script>
-<script src="/revealjs/plugin/markdown/markdown.js"></script>
-<script src="/revealjs/plugin/highlight/highlight.js"></script>
-<script src="/revealjs/plugin/menu/menu.js"></script>
-<script src="/revealjs/plugin/chalkboard/plugin.js"></script>
-<script src="/revealjs/plugin/customcontrols/plugin.js"></script>
-<script src="/revealjs/plugin/animate/svg.min.js"></script>
-<script src="/revealjs/plugin/animate/plugin.js"></script>
-
-<script>
-Reveal.initialize({
-controls: true,
-progress: true,
-history: true,
-center: true,
-slideNumber: true,
-mouseWheel: true,
-transition: 'slide', // none/fade/slide/convex/concave/zoom
-
-menu: {
-	side: 'left',
-	width: 'normal',
-	numbers: false,
-	titleSelector: 'h1, h2, h3, h4, h5, h6',
-	useTextContentForMissingTitles: false,
-	hideMissingTitles: false,
-	markers: true,
-	custom: true,
-	themes: true,
-	themesPath: '/revealjs/dist/theme/',
-	transitions: true,
-	openButton: true,
-	openSlideNumber: false,
-	keyboard: true,
-	sticky: false,
-	autoOpen: true,
-	delayInit: false,
-	openOnInit: false,
-	loadIcons: true,
-	
-	custom: [
-			{ title: 'TOC', icon: '<i class="fa fa-external-link-alt">', src: 'links.html' },
-			{ title: 'About', icon: '<i class="fa fa-info">', content: '<p>Slides for teaching Office Suite Softwar</p>' }
-	]
-},
-
-customcontrols: {
-	controls: [
-	{
-		id: 'toggle-overview',
-		title: 'Toggle overview (O)',
-		icon: '<i class="fa fa-th"></i>',
-		action: 'Reveal.toggleOverview();'
-	},
-	{ icon: '<i class="fa fa-pen-square"></i>',
-		title: 'Toggle chalkboard (B)',
-		action: 'RevealChalkboard.toggleChalkboard();'
-	},
-	{ icon: '<i class="fa fa-pen"></i>',
-		title: 'Toggle notes canvas (C)',
-		action: 'RevealChalkboard.toggleNotesCanvas();'
-	}
-	]
-},
-
-toolbar: {
-	// Specifies where the toolbar will be shown: 'top' or 'bottom'
-	position: 'bottom',
-
-	// Add button to toggle fullscreen mode for the presentation
-	fullscreen: true,
-
-	// Add button to toggle the overview mode on and off
-	overview: true,
-
-	// Add button to pause (hide) the presentation display
-	pause: true,
-
-	// Add button to show the speaker notes
-	notes: false,
-
-	// Add button to show the help overlay
-	help: false,
-
-	// If true, the reveal.js-menu will be moved into the toolbar.
-	// Set to false to leave the menu on its own.
-	captureMenu: true,
-
-	// If true, the playback control will be moved into the toolbar.
-	// This is only relevant if the presentation is configured to autoSlide.
-	// Set to false to leave the menu on its own.
-	capturePlaybackControl: true,
-
-	// By default the menu will load it's own font-awesome library
-	// icons. If your presentation needs to load a different
-	// font-awesome library the 'loadIcons' option can be set to false
-	// and the menu will not attempt to load the font-awesome library.
-	loadIcons: true
-},
-
-katex: {
-	// This is offline katex libary plugin with math.js code, which should be a subdirectory in "dist" directory. 
-    local: '/katex',
-},
-
-// Optional reveal.js plugins
-plugins: [ RevealZoom, RevealNotes, RevealSearch, RevealMarkdown, RevealHighlight, RevealAnimate, RevealMenu, RevealCustomControls, RevealChalkboard ],
-
-dependencies: [
-//{ src: '/revealjs/plugin/toolbar/toolbar.js' }
-]
-});
-
-</script>
+</div>
 
 </body>
 </html>
