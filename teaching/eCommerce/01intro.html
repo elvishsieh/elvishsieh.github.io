@@ -179,122 +179,127 @@
 
 		</div>
 
-		<script src="/revealjs/lib/js/head.min.js"></script>
-		<script src="/revealjs/dist/reveal.js"></script>
-		<script src="/revealjs/plugin/zoom/zoom.js"></script>
-		<script src="/revealjs/plugin/notes/notes.js"></script>
-		<script src="/revealjs/plugin/search/search.js"></script>
-		<script src="/revealjs/plugin/markdown/markdown.js"></script>
-		<script src="/revealjs/plugin/highlight/highlight.js"></script>
-		<script src="/revealjs/plugin/menu/menu.js"></script>
-		<script src="/revealjs/plugin/chalkboard/plugin.js"></script>
-		<script src="/revealjs/plugin/customcontrols/plugin.js"></script>
-		<script src="/revealjs/plugin/animate/svg.min.js"></script>
-		<script src="/revealjs/plugin/animate/plugin.js"></script>
-		
-		<script>
-		Reveal.initialize({
-		controls: true,
-		progress: true,
-		history: true,
-		center: true,
-		slideNumber: true,
-		mouseWheel: true,
-		transition: 'slide', // none/fade/slide/convex/concave/zoom
-		
-		menu: {
-			side: 'left',
-			width: 'normal',
-			numbers: false,
-			titleSelector: 'h1, h2, h3, h4, h5, h6',
-			useTextContentForMissingTitles: false,
-			hideMissingTitles: false,
-			markers: true,
-			custom: true,
-			themes: true,
-			themesPath: '/revealjs/dist/theme/',
-			transitions: true,
-			openButton: true,
-			openSlideNumber: false,
-			keyboard: true,
-			sticky: false,
-			autoOpen: true,
-			delayInit: false,
-			openOnInit: false,
-			loadIcons: true,
-			
-			custom: [
-					{ title: 'TOC', icon: '<i class="fa fa-external-link-alt">', src: 'links.html' },
-					{ title: 'About', icon: '<i class="fa fa-info">', content: '<p>Slides for teaching Office Suite Softwar</p>' }
-			]
-		},
-		
-		customcontrols: {
-			controls: [
-			{
-				id: 'toggle-overview',
-				title: 'Toggle overview (O)',
-				icon: '<i class="fa fa-th"></i>',
-				action: 'Reveal.toggleOverview();'
-			},
-			{ icon: '<i class="fa fa-pen-square"></i>',
-				title: 'Toggle chalkboard (B)',
-				action: 'RevealChalkboard.toggleChalkboard();'
-			},
-			{ icon: '<i class="fa fa-pen"></i>',
-				title: 'Toggle notes canvas (C)',
-				action: 'RevealChalkboard.toggleNotesCanvas();'
-			}
-			]
-		},
-		
-		toolbar: {
-			// Specifies where the toolbar will be shown: 'top' or 'bottom'
-			position: 'bottom',
-		
-			// Add button to toggle fullscreen mode for the presentation
-			fullscreen: true,
-		
-			// Add button to toggle the overview mode on and off
-			overview: true,
-		
-			// Add button to pause (hide) the presentation display
-			pause: true,
-		
-			// Add button to show the speaker notes
-			notes: false,
-		
-			// Add button to show the help overlay
-			help: false,
-		
-			// If true, the reveal.js-menu will be moved into the toolbar.
-			// Set to false to leave the menu on its own.
-			captureMenu: true,
-		
-			// If true, the playback control will be moved into the toolbar.
-			// This is only relevant if the presentation is configured to autoSlide.
-			// Set to false to leave the menu on its own.
-			capturePlaybackControl: true,
-		
-			// By default the menu will load it's own font-awesome library
-			// icons. If your presentation needs to load a different
-			// font-awesome library the 'loadIcons' option can be set to false
-			// and the menu will not attempt to load the font-awesome library.
-			loadIcons: true
-		},
-		
-		// Optional reveal.js plugins
-		plugins: [ RevealZoom, RevealNotes, RevealSearch, RevealMarkdown, RevealHighlight, RevealAnimate, RevealMenu, RevealCustomControls, RevealChalkboard ],
-		
-		dependencies: [
-		//{ src: '/revealjs/plugin/toolbar/toolbar.js' }
-		]
-		});
+<script src="/revealjs/lib/js/head.min.js"></script>
+<script src="/revealjs/dist/reveal.js"></script>
+<script src="/revealjs/plugin/zoom/zoom.js"></script>
+<script src="/revealjs/plugin/notes/notes.js"></script>
+<script src="/revealjs/plugin/search/search.js"></script>
+<script src="/revealjs/plugin/markdown/markdown.js"></script>
+<script src="/revealjs/plugin/highlight/highlight.js"></script>
+<script src="/revealjs/plugin/menu/menu.js"></script>
+<script src="/revealjs/plugin/chalkboard/plugin.js"></script>
+<script src="/revealjs/plugin/customcontrols/plugin.js"></script>
+<script src="/revealjs/plugin/animate/svg.min.js"></script>
+<script src="/revealjs/plugin/animate/plugin.js"></script>
 
-            d = new Date();
-            document.getElementById("today").innerHTML = d.yyyymmdd(); // Tag id should be set with today.
+<script>
+Reveal.initialize({
+controls: true,
+progress: true,
+history: true,
+center: true,
+slideNumber: true,
+mouseWheel: true,
+transition: 'slide', // none/fade/slide/convex/concave/zoom
 
-		</script>
+menu: {
+	side: 'left',
+	width: 'normal',
+	numbers: false,
+	titleSelector: 'h1, h2, h3, h4, h5, h6',
+	useTextContentForMissingTitles: false,
+	hideMissingTitles: false,
+	markers: true,
+	custom: true,
+	themes: true,
+	themesPath: '/revealjs/dist/theme/',
+	transitions: true,
+	openButton: true,
+	openSlideNumber: false,
+	keyboard: true,
+	sticky: false,
+	autoOpen: true,
+	delayInit: false,
+	openOnInit: false,
+	loadIcons: true,
+	
+	custom: [
+			{ title: 'TOC', icon: '<i class="fa fa-external-link-alt">', src: 'links.html' },
+			{ title: 'About', icon: '<i class="fa fa-info">', content: '<p>Slides for teaching Office Suite Softwar</p>' }
+	]
+},
 
-	</body>
+customcontrols: {
+	controls: [
+	{
+		id: 'toggle-overview',
+		title: 'Toggle overview (O)',
+		icon: '<i class="fa fa-th"></i>',
+		action: 'Reveal.toggleOverview();'
+	},
+	{ icon: '<i class="fa fa-pen-square"></i>',
+		title: 'Toggle chalkboard (B)',
+		action: 'RevealChalkboard.toggleChalkboard();'
+	},
+	{ icon: '<i class="fa fa-pen"></i>',
+		title: 'Toggle notes canvas (C)',
+		action: 'RevealChalkboard.toggleNotesCanvas();'
+	}
+	]
+},
+
+toolbar: {
+	// Specifies where the toolbar will be shown: 'top' or 'bottom'
+	position: 'bottom',
+
+	// Add button to toggle fullscreen mode for the presentation
+	fullscreen: true,
+
+	// Add button to toggle the overview mode on and off
+	overview: true,
+
+	// Add button to pause (hide) the presentation display
+	pause: true,
+
+	// Add button to show the speaker notes
+	notes: false,
+
+	// Add button to show the help overlay
+	help: false,
+
+	// If true, the reveal.js-menu will be moved into the toolbar.
+	// Set to false to leave the menu on its own.
+	captureMenu: true,
+
+	// If true, the playback control will be moved into the toolbar.
+	// This is only relevant if the presentation is configured to autoSlide.
+	// Set to false to leave the menu on its own.
+	capturePlaybackControl: true,
+
+	// By default the menu will load it's own font-awesome library
+	// icons. If your presentation needs to load a different
+	// font-awesome library the 'loadIcons' option can be set to false
+	// and the menu will not attempt to load the font-awesome library.
+	loadIcons: true
+},
+
+katex: {
+// This is offline katex libary plugin with math.js code, which should be a subdirectory in "dist" directory. 
+local: '/katex',
+},
+
+// Optional reveal.js plugins
+plugins: [ RevealZoom, RevealNotes, RevealSearch, RevealMarkdown, RevealHighlight, RevealAnimate, RevealMenu, RevealCustomControls, RevealChalkboard ],
+
+dependencies: [
+//{ src: '/revealjs/plugin/toolbar/toolbar.js' }
+]
+});
+
+	d = new Date();
+	document.getElementById("today").innerHTML = d.yyyymmdd(); // Tag id should be set with today.
+
+</script>
+
+</body>
 </html>

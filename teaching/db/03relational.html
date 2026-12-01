@@ -172,7 +172,7 @@ document.getElementsByTagName( 'head' )[0].appendChild( link );
 	- 單獨任一欄位可能重複，但當這些欄位的值合併在一起時，必須具有唯一性
 	- **一般 Primary Key(Simple Primary Key)只包含一個欄位，而 Composite Key 包含多個欄位**
 
-| <u>學年</u>  | <u>學期</u> | <u>課號</u>| 課程名稱 | 學號 |學生姓名 | 成績 |
+| <u>學年</u>  | <u>學期</u> | 課號| 課程名稱 | <u>學號</u> |學生姓名 | 成績 |
 | :---: | :---: | :---      | :---   | :---    | :---:   | :---: |
 | **113** | 1    | cs103     | 資料庫系統 | 710002 | **賴吉賽** | 90 |
 | 113 | 1    | cs103     | 資料庫系統 | 710005 |顧博明 | 85 |
@@ -346,9 +346,11 @@ document.getElementsByTagName( 'head' )[0].appendChild( link );
 <section data-markdown><script type="text/template">
 ## 正規化步驟 (Normal Forms, 1/2)
 - **第一正規化 (1NF)**
-	- **一個格子只能存單一值**，例如：不能把多個電話或多個課程**用逗號塞在同一個儲存格裡**
+	- **一個格子只能存 Unique identify(唯一值)**，例如：不能把多個電話或多個課程**用逗號塞在同一個儲存格裡**
 	- 必須定義 **Primary Key**
-	- 主要目的是**欄位的值可以 Atomic**(單一)
+	- 所有欄位的值都必須是 Atomic
+		- **欄位的值是不可再分割稱為 Atomic**(單一)
+		- 04-1234567 可以再分割成區域號碼、電話號碼
 - **第二正規化 (2NF)**
 	-  如果 Primary Key 是由多個欄位組成的 Composite Key(組合鍵)，其他欄位不能只跟其中一個欄位有關係
 	- 通常透過拆表來解決
@@ -358,7 +360,8 @@ document.getElementsByTagName( 'head' )[0].appendChild( link );
 ## 正規化步驟 (Normal Forms, 2/2)
 - **第三正規化 (3NF)**
 	-  A 決定 B，B 決定 C，那 A 就會間接(遞移)決定 C
-	- 例如**總金額由單價 × 數量**算出，或者部門名稱依賴部門編號，部門編號依賴員工編號，都應該拆開
+	-  換言之，上面的敘述亦可寫成 B 依賴 A，C 依賴 B，那 C 就會間接(遞移)依賴 A
+	- 例如**總金額由單價 × 數量**算出，或者**部門名稱**依賴**部門編號**，**部門編號**依賴**員工編號**，都應該拆開
 	- 主要目的是**消除遞移相依**
 - **Boyce-Codd 正規化 (BCNF)**
 	-  確保**所有的決定因素都必須是 Candidate Key**
@@ -617,6 +620,11 @@ toolbar: {
 	// font-awesome library the 'loadIcons' option can be set to false
 	// and the menu will not attempt to load the font-awesome library.
 	loadIcons: true
+},
+
+katex: {
+	// This is offline katex libary plugin with math.js code, which should be a subdirectory in "dist" directory. 
+    local: '/katex',
 },
 
 // Optional reveal.js plugins
