@@ -346,7 +346,7 @@
 - 資料表**必須有主鍵(Primary Key)，且不允許有重複的群組**
 - 解決欄位內包含複數資料、格式混亂、無法精準檢索的問題 
 
-❌ 違反 1NF 的範例(違反了原子性)
+❌ 違反 1NF 的範例(違反了 Unique identify)
 | 學號 (PK) | 學生姓名 | 聯絡電話 | 課程名稱 |
 | :--- | :---: | :---: | :--- |
 | s001 | 張小明 | 0911-111-111 | Python, Java |
@@ -432,41 +432,38 @@
 ||||
 </script></section>
 <section data-markdown><script type="text/template">
-## Boyce-Codd Normal Form(1/2)
+## Boyce-Codd Normal Form(1/3)
 - 必須先符合 3NF，且資料表所有的決定因素都必須是候選鍵
 - 它是 3NF 的嚴格修正版，當資料表具有多個重疊的複合候選鍵時，3NF 可能無法解決所有的更新異常，此時就需要 BCNF
 - 消除的異常： 修正 3NF 無法解決的主鍵內部相依問題
-- 假設有一張「學生選課與指導老師表」，規則如下：
+- 假設有一張**學生選課與指導老師表**，規則如下：
 	- 一個學生一門科目只能有一位指導老師、一位老師只教一門科目、一門科目可以有多位老師
-	- 候選鍵(可作為主鍵)：(學號, 科目) 或 (學號, 指導老師)
-		- (學號, 科目) \(\rightarrow \) 指導老師
-		- 指導老師 \(\rightarrow \) 科目 (因為老師只教固定一門課)
-- 指導老師是一個決定決定了科目，但指導老師本身並不是候選鍵，違反了 BCNF。
-此時若發生有新老師加入但還沒有學生選課，資料無法新增(因為主鍵學號不能為空值)
-</script></section>
-<section data-markdown><script type="text/template">
-## Boyce-Codd Normal Form(2/2)
-
 | 學號 (PK) | 科目 (PK) | 指導老師 |
 | :--- | :--- | :--- |
 | S001 | 數學 | 林老師 |
 | S001 | 英文 | 珍妮佛 |
 | S002 | 數學 | 郭老師 |
 | S003 | 數學 | 林老師 |
-
-- 將決定因素單獨拆成一張表，使其在該表中成為主鍵。
-- 老師與科目表 (Teacher_Subject)
-- 主鍵：指導老師(此時指導老師成為這張表的主鍵/候選鍵，符合 BCNF)
-
-- 老師與科目表 (Teacher_Subject)
+</script></section>
+<section data-markdown><script type="text/template">
+## Boyce-Codd Normal Form(2/3)
+- 候選鍵(可作為主鍵)：(學號, 科目) 或 (學號, 指導老師)
+	- (學號, 科目) $\rightarrow$ 指導老師
+	- 指導老師 $\rightarrow$ 科目 (因為老師只教固定一門課)
+- 指導老師是一個決定了科目，但指導老師本身並不是候選鍵，違反了 BCNF
+- 此時若發生有新老師加入但還沒有學生選課，資料無法新增(因為主鍵學號不能為空值)
+- 將決定因素單獨拆成一張**指導老師與科目表**，使其在該表中成為主鍵
+- 主鍵：指導老師，此時指導老師成為這張表的主鍵/候選鍵，符合 BCNF
+</script></section>
+<section data-markdown><script type="text/template">
+## Boyce-Codd Normal Form(3/3)
+- 指導老師與科目表 (Teacher_Subject)
 | 指導老師 (PK) | 科目 |
 | :--- | :--- |
 | 林老師 | 數學 |
 | 珍妮佛 | 英文 |
 | 郭老師 | 數學 |
-
-- 學生選課老師表 (Student_Teacher)
-
+- 學生選課與指導老師表 (Student_Teacher)
 | 學號 (PK) | 指導老師 (PK) |
 | :--- | :--- |
 | S001 | 林老師 |

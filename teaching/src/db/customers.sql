@@ -1,15 +1,15 @@
-﻿-- 建立 Customers 資料表（SQLite 自動遞增主鍵格式
--- IF OBJECT_ID('Customers', 'U') IS NULL
--- CREATE TABLE Customers (
-CREATE TABLE IF NOT EXISTS Customers (
-    CustomerID INTEGER PRIMARY KEY NOT NULL,
-    Cname VARCHAR(50),
-    City VARCHAR(50),
-    Adderess VARCHAR(100)
+﻿-- 建立 tbl_customer 資料表（SQLite 自動遞增主鍵格式
+-- IF OBJECT_ID('tbl_customer', 'U') IS NULL
+-- CREATE TABLE tbl_customer (
+CREATE TABLE IF NOT EXISTS tbl_customer (
+    customer_id INTEGER PRIMARY KEY NOT NULL,
+    customer_name VARCHAR(50),
+    city VARCHAR(50),
+    adderess VARCHAR(100)
 );
 
 -- 批次新增 1000 筆客戶資料（含原始 4 筆與新增 996 筆）
-INSERT INTO Customers (CustomerID, Cname, City, Adderess) VALUES
+INSERT INTO tbl_customer (customer_id, customer_name, city, adderess) VALUES
     (0101, '布尚雪', '台中市', '三民路三段129號'),
     (0102, '柯吉霸', '高雄市', '中山路三段129號'),
     (0103, '賴吉賽', '台北市', '重慶南路三段129號'),
