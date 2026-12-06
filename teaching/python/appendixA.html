@@ -143,56 +143,6 @@ pipx ensurepath</code></pre>
 
 <section><!--start block-->
 <section data-markdown><script type="text/template">
-# Jypyter Notebook
-</script></section>
-<section data-markdown><script type="text/template">
-## Installing Jypyter Notebook
-- Make sure you have installed Python and the Path of Python.exe and pip.exe is added to PATH environment variable.
-- Install Jypyter Notebook
-	- **pip install notebook**
-	- pip install jupyterlab-language-pack-zh-TW
-- Start Jypyter Notebook
-	- **Change directory** to your project folder and run **jupyter notebook**
-- Stop Jypyter Notebook
-	- **Ctrl + c** to stop Jypyter Notebook on command prompt. 
-</script></section>
-<section data-markdown><script type="text/template">
-## Jypyter Notebook(1/8)
-![](/images/python/jupyter.png)
-</script></section>
-<section data-markdown><script type="text/template">
-## Jypyter Notebook(2/8)
-- View ≫ Open JupyterLab or News ≫ Python 3 (ipykernel)
-![](/images/python/jupyter2.png)
-</script></section>
-<section data-markdown><script type="text/template">
-## Jypyter Notebook(3/8)
-![](/images/python/jupyter3.png)
-</script></section>
-<section data-markdown><script type="text/template">
-## Jypyter Notebook(4/8)
-![](/images/python/jupyter4.png)
-</script></section>
-<section data-markdown><script type="text/template">
-## Jypyter Notebook(5/8)
-![](/images/python/jupyter5.png)
-</script></section>
-<section data-markdown><script type="text/template">
-## Jypyter Notebook(6/8)
-![](/images/python/jupyter6.png)
-</script></section>
-<section data-markdown><script type="text/template">
-## Jypyter Notebook(7/8)
-![](/images/python/jupyter7.png)
-</script></section>
-<section data-markdown><script type="text/template">
-## Jypyter Notebook(8/8)
-![](/images/python/jupyter8.png)
-</script></section>
-</section><!--end block-->
-
-<section><!--start block-->
-<section data-markdown><script type="text/template">
 # UV - another PM
 </script></section>
 <section data-markdown><script type="text/template">
@@ -346,18 +296,106 @@ uvx ruff check</code></pre>
 
 <section><!--start block-->
 <section data-markdown><script type="text/template">
-## 備份使用者的環境變數(1/2)
-- 電腦教室還原卡會將環境變數還原，手動安裝 Powershell, UV, Python 時所設定的環境變數，再每一次關機以後，必須要重新再次設定
-- 使用 regedit 備份使用者的環境變數，減少每一次需要重設環境變數的時間
-- 備份使用者的環境變數的步驟如下
-	1. **Win + R** ≫ 輸入 **regedit** 開啟登錄編輯程式畫面≫ 點選 \HKEY_CURRENT_USER\Environment
-	2. 在 **Environment 上方按滑鼠右鍵** ≫ 點選**匯出** ≫ 自己命名、存檔
-	3. 每一次使用檔案總管開啟備份的存檔，**連續點選檔案 2 次**，再次載入備份的環境變數設定值
+# Jypyter Notebook
 </script></section>
 <section data-markdown><script type="text/template">
-## 備份使用者的環境變數(2/2)
-- 匯出使用者的環境變數的頁面
-![](/images/python/userEnv.png)
+## Installing Jypyter Notebook
+- Make sure you have installed uv and Python with uv, then them can be executed(added to PATH environment variable).
+- Install Jypyter Notebook
+	- **cd d:\pyProjects; uv add jupyter notebook**
+	- uv add jupyterlab-language-pack-zh-TW
+- Start Jypyter Notebook
+	- Activate virtual environment then **Change directory** to your project folder to run **jupyter notebook**
+- Stop Jypyter Notebook
+	- **Ctrl + c** to stop Jypyter Notebook on command prompt. 
+</script></section>
+<section data-markdown><script type="text/template">
+## Jypyter Notebook(1/8)
+![](/images/python/jupyter.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## Jypyter Notebook(2/8)
+- View ≫ Open JupyterLab or News ≫ Python 3 (ipykernel)
+![](/images/python/jupyter2.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## Jypyter Notebook(3/8)
+![](/images/python/jupyter3.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## Jypyter Notebook(4/8)
+![](/images/python/jupyter4.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## Jypyter Notebook(5/8)
+![](/images/python/jupyter5.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## Jypyter Notebook(6/8)
+![](/images/python/jupyter6.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## Jypyter Notebook(7/8)
+![](/images/python/jupyter7.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## Jypyter Notebook(8/8)
+![](/images/python/jupyter8.png)
+</script></section>
+</section><!--end block-->
+
+<section><!--start block-->
+<section data-markdown><script type="text/template">
+# using <br />Jupyter Notebook 
+</script></section>
+<section data-markdown><script type="text/template">
+## Note for Jupyter Notebook
+- Launching Jupyter Notebook
+<pre><code data-trim data-line-numbers>.\.venv\Scripts\activate
+jupyter notebook &
+</code></pre>
+- Stop Jupyter Notebook
+<pre><code data-trim data-line-numbers>tasklist /fi "imagename eq jupyter-notebook.exe"
+taskkill /F /im  "jupyter-notebook.exe"
+</code></pre>
+- Reloading Jupyter Notebook
+	- Browsing the link which have been shown below
+<pre><code>jupyter server list</code></pre>
+</script></section>
+<section data-markdown><script type="text/template">
+## ShortCut Keys of JT Notebook
+- Download Jupyter note cheat sheet from [Jupyter Notebook Shortcuts PDF](https://github.com/mljar/data-science-cheat-sheets/tree/main/jupyter-notebook-shortcuts-pdf)
+- Most frequently be used of shortcut keys
+<pre><code data-trim data-line-numbers>ENTER: switch to edit mode
+ESC: exit from edit mode to command model
+Ctrl + Shift + h : shows all keyboard shortcuts
+Up Arrow: change the selected cell to the above cell
+Down Arrow: change the selected cell to the below cell
+a: insert the code cell above
+b : insert the code cell below
+x: cut the selected cell
+c: copy the selected cell
+v: paste the cell below
+Up Arrow + c : paste the cell above
+Ctrl + Home: go to the cell start
+Ctrl + End: go to the cell end
+Tab: code completion
+Ctrl + Enter: execute current cell
+Ctrl + Alt: execute current cell and insert a code cell below
+</code></pre>
+</script></section>
+<section data-markdown><script type="text/template">
+## Jupyter Notebook themes
+- Jupyter Notebook themes in Github repository
+	- Install [Catppuccin for JupyterLab ](https://github.com/catppuccin/jupyterlab), [Solarized Dark](https://github.com/AllanChain/jupyterlab-theme-solarized-dark) and [theme-darcula](https://github.com/telamonian/theme-darcula)
+	<pre><code data-trim data-line-numbers>uv add catppuccin-jupyterlab
+uv add jupyterlab_theme_solarized_dark
+uv add theme-darcula
+	</code></pre>
+- Change Jupyter Notebook themes
+	- Settings  ≫ Theme ≫ Catppuccin Latte/Frappé/Macchiato/Mocha, Jupyterlab Solarized Dark, darcula
+- Change Font size
+	- Settings  ≫ Theme ≫ Increase/Decrease Code/Content/UI font size
 </script></section>
 </section><!--end block-->
 
@@ -373,8 +411,8 @@ uvx ruff check</code></pre>
 </script></section>
 <section data-markdown><script type="text/template">
 ## Launching Textbook's Code(1/2)
-- Change directory to the source code folder where you downloaded and saved the source code.
-	<pre><code data-trim>cd d:\myProjects
+- Change directory to the source code folder where you downloaded and extracted the source code.
+	<pre><code data-trim>cd d:\pyProjects
 cd ThinkPythonSolutions-3</code></pre>
 - Initiating the textbook source code with UV
 <pre><code data-trim>uv init .</code></pre>
@@ -390,8 +428,8 @@ jupyter notebook &</code></pre>
 - View the source code in Jypyter Notebook
 	- **Click the filename** to open the content of the chapter.
 - Migrating textbook source code with UV
-<pre><code data-trim data-line-numbers>Remove-Item -Path "d:\myProjects\ThinkPythonSolutions-3\soln\.venv" -Recurse
-Copy-Item -Path "d:\myProjects\ThinkPythonSolutions-3\" -Destination "d:\DestinationFolder\" -Recurse
+<pre><code data-trim data-line-numbers>Remove-Item -Path "d:\pyProjects\ThinkPythonSolutions-3\.venv" -Recurse
+Copy-Item -Path "d:\pyProjects\ThinkPythonSolutions-3\" -Destination "d:\DestinationFolder\" -Recurse
 cd d:\DestinationFolder\
 uv sync
 </code></pre>
@@ -399,7 +437,8 @@ uv sync
 <section data-markdown><script type="text/template">
 ## Notes for code of Textbook(1/4)
 - Installing Libraries for Textbook
-<pre><code data-trim data-line-numbers>uv add -r .\requirements.txt
+<pre><code data-trim data-line-numbers># Make sure you have activated in the same virtual environment
+uv add -r .\requirements.txt
 .\.venv\Scripts\activate
 </code></pre>
 	- The requirements.txt file can download [this URL](./requirements.txt)
@@ -439,6 +478,22 @@ def clean_file(input_file, output_file):
 </script></section>
 </section><!--end block-->
 
+<section><!--start block-->
+<section data-markdown><script type="text/template">
+## 備份使用者的環境變數(1/2)
+- 電腦教室還原卡會將環境變數還原，手動安裝 Powershell, UV, Python 時所設定的環境變數，再每一次關機以後，必須要重新再次設定
+- 使用 regedit 備份使用者的環境變數，減少每一次需要重設環境變數的時間
+- 備份使用者的環境變數的步驟如下
+	1. **Win + R** ≫ 輸入 **regedit** 開啟登錄編輯程式畫面≫ 點選 \HKEY_CURRENT_USER\Environment
+	2. 在 **Environment 上方按滑鼠右鍵** ≫ 點選**匯出** ≫ 自己命名、存檔
+	3. 每一次使用檔案總管開啟備份的存檔，**連續點選檔案 2 次**，再次載入備份的環境變數設定值
+</script></section>
+<section data-markdown><script type="text/template">
+## 備份使用者的環境變數(2/2)
+- 匯出使用者的環境變數的頁面
+![](/images/python/userEnv.png)
+</script></section>
+</section><!--end block-->
 </div>
 </div>
 
