@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS tbl_customer (
 );
 
 -- 批次新增 1000 筆客戶資料（含原始 4 筆與新增 996 筆）
-INSERT INTO tbl_customer (customer_id, customer_name, city, adderess) VALUES
+INSERT INTO tbl_customer (customer_id, customer_name, city, address) VALUES
     (0101, '布尚雪', '台中市', '三民路三段129號'),
     (0102, '柯吉霸', '高雄市', '中山路三段129號'),
     (0103, '賴吉賽', '台北市', '重慶南路三段129號'),

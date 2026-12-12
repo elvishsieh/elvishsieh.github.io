@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+
+<head>
+<meta charset="utf-8">
+
+<title>Intermediate SQL</title>
+
+<meta name="description" content="Introduction to database">
+<script src="/js/includeTemplate.js"></script>
+
+</head>
+<body>
+
+<div class="reveal">
+
+<!-- Any section element inside of this container is displayed as a slide -->
+<div class="slides">
+<section><!--start block-->
+<section data-markdown><script type="text/template">
+# JOIN
+</script></section>
+<section data-markdown><script type="text/template"></script></section>
+</section><!--end block-->
+
+<section><!--start block-->
+<section data-markdown><script type="text/template">
+# Views
+</script></section>
+</section><!--end block-->
+
+<section><!--start block-->
+<section data-markdown><script type="text/template">
+# Transaction
+</script></section>
+</section><!--end block-->
+
+<section><!--start block-->
+<section data-markdown><script type="text/template">
+# Constraint
+</script></section>
+<section data-markdown><script type="text/template">
+## ALTER/DROP Constraint Column
+- 刪除具有條件約束(Constraint) 的 email 欄位
+	- 查詢系統產生的約束名稱 ≫ 刪除該條件約束 ≫ 刪除欄位 
+<pre><code data-trim data-line-numbers>--- T-SQL version
+/* 查詢系統自動產生的 Constraint 名稱 */
+SELECT name 
+FROM sys.key_constraints 
+WHERE type = 'UQ' AND parent_object_id = OBJECT_ID('customers');
+/* 刪除條件約束 */
+ALTER TABLE customers 
+DROP CONSTRAINT UQ__customer__AB6E616412345678;
+/* 刪除具有條件約束的欄位 */
+DROP COLUMN email;
+</code></pre>
+</script></section>
+</section><!--end block-->
+
+</div>
+</div>
+
+</body>
+</html>

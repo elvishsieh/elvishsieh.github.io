@@ -316,160 +316,87 @@
 # Normal Forms
 </script></section>
 <section data-markdown><script type="text/template">
-## 正規化步驟 (Normal Forms, 1/2)
-- **第一正規化 (1NF)**
-	- **一個格子只能存 Unique identify(唯一值)**，例如：不能把多個電話或多個課程**用逗號塞在同一個儲存格裡**
-	- 必須定義 **Primary Key**
+## 正規化 (Normal Forms, 1/2)
+- **第一正規化的規則 (1NF)**
+	- **一個儲存格只能存 Unique identify(唯一值)**
 	- 所有欄位的值都必須是 Atomic
 		- **欄位的值是不可再分割稱為 Atomic**(單一)
-		- 04-1234567 可以再分割成區域號碼、電話號碼
-- **第二正規化 (2NF)**
-	-  如果 Primary Key 是由多個欄位組成的 Composite Key(組合鍵)，其他欄位不能只跟其中一個欄位有關係
-	- 通常透過拆表來解決
-	- 主要目的是**消除部分相依**
+		- 04-1234567 可以再分割成區域、電話號碼，非 Atomic
+	- 同一欄位的資料必須具有相同的資料型態(Data Type)
+- **第二正規化的規則 (2NF)**
+	- 符合 1 NF 的規則且非鍵值欄位完全功能相依主鍵
+	- 2NF 的主要目是要**消除部分功能相依**
 </script></section>
 <section data-markdown><script type="text/template">
-## 正規化步驟 (Normal Forms, 2/2)
-- **第三正規化 (3NF)**
-	-  A 決定 B，B 決定 C，那 A 就會間接(遞移)決定 C
-	-  換言之，上面的敘述亦可寫成 B 依賴 A，C 依賴 B，那 C 就會間接(遞移)依賴 A
-	- 例如**總金額由單價 × 數量**算出，或者**部門名稱**依賴**部門編號**，**部門編號**依賴**員工編號**，都應該拆開
-	- 主要目的是**消除遞移相依**
+## 正規化 (Normal Forms, 2/2)
+- **第三正規化的規則 (3NF)**
+	- 符合 2NF 的規則
+	- 所有欄位與主鍵之間不具有遞移性功能相依
+	- 3NF 的主要目是要**消除遞移性功能相依**
 - **Boyce-Codd 正規化 (BCNF)**
-	-  確保**所有的決定因素都必須是 Candidate Key**
+	- 符合 3NF 的規則
+	-  確保**所有欄位的決定因素都必須是 Candidate Key**
+	- 換言之，非主鍵欄位不應具有任何的功能相依性
 	- 主要目的是**修正 3NF 缺陷**
 </script></section>
 <section data-markdown><script type="text/template">
 ## First Normal Form(1NF, 1/2)
-
-- 資料表中的**每個欄位都必須是原子值**(Atomic value)，也就是不可再分割的單一值
-- 資料表**必須有主鍵(Primary Key)，且不允許有重複的群組**
-- 解決欄位內包含複數資料、格式混亂、無法精準檢索的問題 
-
-❌ 違反 1NF 的範例(違反了 Unique identify)
-| 學號 (PK) | 學生姓名 | 聯絡電話 | 課程名稱 |
-| :--- | :---: | :---: | :--- |
-| s001 | 張小明 | 0911-111-111 | Python, Java |
-| s002 | 李小美 | 0922-222-222| 資料庫系統 |
-|||
+- 一個儲存格只能存 Unique identify(唯一值)
+- 資料表中的**每個欄位都必須是原子值**(Atomic value)
+- 同一欄位的資料必須具有相同的資料型態 
+![](/images/db/1nf.png)
 </script></section>
 <section data-markdown><script type="text/template">
 ## First Normal Form(1NF, 2/2)
+- 加入訂單號碼，一個訂單對應一顧客，一個訂單對應多個商品
+- (**訂單號碼, 顧客姓名**)設為 Primary Key，加入主鍵，資料列不具有重複性
 - 將多值欄位拆開，讓每一列(Row)的每個欄位都只包含一個值
-✅ 符合 1NF 的處理結果
-| <u>課程號碼</u> | <u>學號</u>  | 學生姓名 | 聯絡電話      | 課程名稱 |
-| :---:   | :---: | :---: | :--- |  :---      |
-| cs101  | s001  | 張小明 | 0911-111111  | Python    |
-| cs102  | s001  | 張小明 | 0911-111111  | Java      |
-| cs103  | s002 | 李小美 | 0922-222222   | 資料庫系統|
-|||||
-- 可進一步將課程號碼、課程名稱拆成另外一個資料表，透過 Foreign Key 來產生關連
+- 解決欄位內包含複數資料、格式混亂、無法精準檢索的問題
+![](/images/db/1nf2.png)
 </script></section>
 <section data-markdown><script type="text/template">
 ## Second Normal Form(2NF, 1/2)
 - 必須先符合 1NF，且**非主鍵欄位必須完全相依於整個主鍵**
-	- 不能只相依於主鍵的一部分(**主要目的是消除部份相依**)
-- 如果**資料表的主鍵只有一個欄位，那麼它自動符合 2NF**
-- 2NF 主要是在處理組合主鍵(Composite Key)的情況
-
-❌ 違反 2NF 的範例(符合 1NF，但未符合 2NF)
-| **<u>學號</u>**  | **學生姓名** | 聯絡電話 | **<u>課程號碼</u>**  | **課程名稱** |
-| :---:  | :---: | :---         | :---:   | :---       |
-| s001  | 張小明 | 0911-111111  | cs101 | Python    |
-| s001  | 張小明 | 0911-111111  | cs102 | Java      |
-| s002  | 李小美 | 0922-222222  | cs103 | 資料庫系統|
-|||||
+- (**訂單編號**, 顧客姓名) $\rightarrow$ **商品名稱**，商品不完全相依於顧客
+- 2NF 是在處理組合主鍵(Composite Key)的情況，主要目的是消除部份功能相依
+![](/images/db/1nf2.png)
 </script></section>
 <section data-markdown><script type="text/template">
 ## Second Normal Form(2NF, 2/2)
 - 將資料表拆分為兩張表，把部分相依於主鍵的欄位抽離出來
-
-✅ 學生基本資料表
-| <u>學號</u> | 學生姓名 | 聯絡電話 |
-| :--- | :--- | :--- |
-| s001 | 張小明 | 0911-111111 |
-| s002 | 李小美 | 0922-222222 |
-||||
-
-✅ 學生選課表
-| 學號(FK) | <u>課程號碼</u> | 課程名稱 |
-| :--- | :--- | :--- |
-| s001 | cs101 | Python |
-| s001 | cs102 | Java |
-| s002 | cs103 | 資料庫系統 |
-||||
+- 加入**顧客編號**，拆開與主鍵相依的部分，**消除部份功能相依性**
+- 原本資料表**加入外鍵(Foreign Key)，與顧客資料表產生關聯**
+- 如果**資料表的主鍵只有一個欄位，那麼它自動符合 2NF**
+![](/images/db/2nf.png)
 </script></section>
 <section data-markdown><script type="text/template">
 ## Third Normal Form(3NF, 1/2)
-- 必須符合 2NF，且**非主鍵欄位之間不能有相依關係**(ie, $\alpha \rightarrow \beta$, 非主鍵欄位 $\alpha$ 決定了非主鍵欄位 $\beta$)
-	- 也就是要消除遞移相依(Transitive Dependency)
-- 消除刪除、新增、修改的異常，例如：如果指導教授離職了，我們不應該連同教授所屬系所的資訊也一起在資料庫中消失
-- 相依關係： 教授所屬系所 $\rightarrow$ 指導教授 $\rightarrow$ 指導的學生姓名 
-
-❌ 違反 3NF 的範例(符合 2NF，但未符合 3NF)
-| <u>學號</u> | 學生姓名 | 指導教授 | 教授所屬系所 |
-| :---: | :---: | :---: | :---: |
-| s001 | 張小明 | 王教授 | 資工系 |
-| s002 | 李小美 | 陳教授 | 電機系 |
-| s003 | 王大同 | 王教授 | 資工系 |
-|||||
+- 必須符合 2NF，且**所有欄位與主鍵之間不能有遞移性功能相依**
+- 訂單決定商品($\alpha\rightarrow\beta$)，商品決定供應商($\beta\rightarrow\gamma$)，訂單決定供應商($\alpha\rightarrow\gamma$)，具有遞移性功能相依
+- **主鍵訂單號碼與商品、供應商之間具有遞移性功能相依**，違反 3NF 的規則
+![](/images/db/2nf.png)
 </script></section>
 <section data-markdown><script type="text/template">
 ## Third Normal Form(3NF, 2/2)
-- 將存在遞移相依的欄位獨立成另一張表
-- 學生與指導教授資料表
-| <u>學號</u> | 學生姓名 | 指導教授 |
-| :--- | :--- | :--- |
-| s001 | 張小明 | 王教授 |
-| s002 | 李小美 | 陳教授 |
-| s003 | 王大同 | 王教授 |
-||||
-- 系所名稱資料表
-| 系所編號| 系所名稱 | 教職員姓名 |
-| :---: | :---: | :---: |
-| cs01 | 資工系 | 王教授 |
-| ee01 | 電機系 | 陳教授 |
-||||
+- 將存在遞移性功能相依的欄位獨立成另外一張資料表，**消除遞移性功能相依**
+- **加入商品編號**，將資料表再拆成訂單資料表與商品資料表
+- 將原本訂單資料表**加入商品資料表的主鍵**(商品編號)，設定為外鍵(Foreign Key)，與商品資料表產生關聯
+![](/images/db/3nf.png)
 </script></section>
 <section data-markdown><script type="text/template">
-## Boyce-Codd Normal Form(1/3)
-- 必須先符合 3NF，且資料表所有的決定因素都必須是候選鍵
-- 它是 3NF 的嚴格修正版，當資料表具有多個重疊的複合候選鍵時，3NF 可能無法解決所有的更新異常，此時就需要 BCNF
-- 消除的異常： 修正 3NF 無法解決的主鍵內部相依問題
-- 假設有一張**學生選課與指導老師表**，規則如下：
-	- 一個學生一門科目只能有一位指導老師、一位老師只教一門科目、一門科目可以有多位老師
-| 學號 (PK) | 科目 (PK) | 指導老師 |
-| :--- | :--- | :--- |
-| S001 | 數學 | 林老師 |
-| S001 | 英文 | 珍妮佛 |
-| S002 | 數學 | 郭老師 |
-| S003 | 數學 | 林老師 |
+## Boyce-Codd Normal Form(1/2)
+- 必須先符合 3NF，且資料表所有欄位的決定因素都必須是候選鍵，換言之，**非主鍵欄位不應具有任何的功能相依性**
+- 商品決定供應商($\beta \rightarrow \gamma$), 非主鍵欄位決定了非主鍵欄位
+- 價格與供應商也存在某種決定因素，這兩個欄位並非由候選鍵所決定
+![](/images/db/3nf.png)
 </script></section>
 <section data-markdown><script type="text/template">
-## Boyce-Codd Normal Form(2/3)
-- 候選鍵(可作為主鍵)：(學號, 科目) 或 (學號, 指導老師)
-	- (學號, 科目) $\rightarrow$ 指導老師
-	- 指導老師 $\rightarrow$ 科目 (因為老師只教固定一門課)
-- 指導老師是一個決定了科目，但指導老師本身並不是候選鍵，違反了 BCNF
-- 此時若發生有新老師加入但還沒有學生選課，資料無法新增(因為主鍵學號不能為空值)
-- 將決定因素單獨拆成一張**指導老師與科目表**，使其在該表中成為主鍵
-- 主鍵：指導老師，此時指導老師成為這張表的主鍵/候選鍵，符合 BCNF
-</script></section>
-<section data-markdown><script type="text/template">
-## Boyce-Codd Normal Form(3/3)
-- 指導老師與科目表 (Teacher_Subject)
-| 指導老師 (PK) | 科目 |
-| :--- | :--- |
-| 林老師 | 數學 |
-| 珍妮佛 | 英文 |
-| 郭老師 | 數學 |
-- 學生選課與指導老師表 (Student_Teacher)
-| 學號 (PK) | 指導老師 (PK) |
-| :--- | :--- |
-| S001 | 林老師 |
-| S001 | 珍妮佛 |
-| S002 | 郭老師 |
-| S003 | 林老師 |
+## Boyce-Codd Normal Form(2/2)
+- **加入供應商編號**，將資料表再拆成商品資料表與供應商資料表
+- 將商品資料表**加入供應商資料表的主鍵**(供應商編號)，設定為外鍵(Foreign Key)，與供應商資料表產生關聯
+- 將原本訂單資料表**再加入供應商資料表的主鍵**(供應商編號)，設定為外鍵(Foreign Key)，與供應商資料表產生關聯
+- 它是 3NF 的嚴格修正版，解決 3NF 主鍵內部功能相依的問題
+![](/images/db/bcnf.png)
 </script></section>
 <section data-markdown><script type="text/template">
 ## Summary of Normal Form

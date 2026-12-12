@@ -32,30 +32,630 @@
 ## SQL 標準的組成結構
 - Core SQL(核心 SQL)
 	- 規範了資料庫引擎必須滿足的最基本語法與功能要求
-- 四大子語言
-	- DDL(Data Definition Language) 定義資料結構，如 **CREATE、ALTER**
-	- DML(Data Manipulation Language) 操作資料內容 ，如 **INSERT、UPDATE、DELETE**
-	- DQL(Data Query Language) 查詢資料，如 **SELECT**
-	- DCL(Data Control Language) 權限控制，如 GRANT、REVOKE
+- 五大子語言
+	- DDL(Data Definition Language) 管理資料庫與資料表的結構，如 **CREATE、ALTER**
+	- DML(Data Manipulation Language) 資料操作語言，如 **INSERT、UPDATE、DELETE**
+	- DQL(Data Query Language) 查詢資料庫資料，如 **SELECT**
+	- DCL(Data Control Language) 管理使用者或角色的存取權限，如 GRANT、REVOKE
+	- TCL(Transaction Control Language) 交易控制語言控制多筆操作的交易狀態，確保資料一致性
+</script></section>
+<section data-markdown><script type="text/template">
+## SQL 命名與撰寫規範(1/2)
+
+| 項目 | 慣用規則 | 正確範例  | 避免寫法 |
+| :--- | :--- | :--- | :--- |
+| **SQL 關鍵字** | 全部大寫(UPPERCASE) | SELECT, FROM, WHERE | select, Select |
+| **表名與欄位** | 全小寫＋蛇形命名(snake_case) | user_profiles, created_at | UserProfiles, createdAt |
+| **資料表名稱** | 複數名詞，不加 tbl_ 前綴 | users, orders, user_roles | user, tbl_users |
+| **主鍵 / 外來鍵** | 主鍵用 id；外來鍵用 表名單數_id | id, user_id, order_id | UserID, fk_user |
+| **布林值欄位** | 加上 is_、has_ 或 can_ 前綴 | is_active, has_paid | active, status_flag |
+|||||
+</script></section>
+<section data-markdown><script type="text/template">
+## SQL 命名與撰寫規範(2/2)
+
+| 項目 | 慣用規則 | 正確範例  | 避免寫法 |
+| :--- | :--- | :--- | :--- |
+| **時間與日期** | 時間戳記用 _at；純日期用 _date | created_at, birth_date | create_time, birthday |
+| **查詢別名** | 使用具語意的表名縮寫(搭配 AS) | users AS u, order_items AS oi | users a, order_items b |
+| **SQL 保留字** | 避免直接使用保留字作為名稱 | order_date, user_account | date, user, order |
+|||||
+- [SQL Server (T-SQL) 官方保留字列表](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/reserved-keywords-transact-sql?view=sql-server-ver17)
+- [SQLite3 官方保留字列表](https://sqlite.org/lang_keywords.html)
+- [SQL:2023 與各大資料庫保留字對照表(Wikipedia)](en.wikipedia.org/wiki/List_of_SQL_reserved_words)
+</script></section>
+<section data-markdown><script type="text/template">
+## SQL 常用標點與符號格式(1/2)
+| **符號** | **名稱** | **範例** | **用途說明** |
+| :--- | :--- | :--- | :--- |
+| **`;`** | 分號 | `SELECT * FROM users;` | 標示單一 SQL 語句的結束 |
+| **`,`** | 逗號 | `SELECT id, name, email FROM users;` | 分隔多個欄位、資料值、資料表或排序條件(最後一項後方**不可**加逗號) |
+| **`' '`** | 單引號 | `WHERE name = 'Alice' AND birth > '2000-01-01'` | 包覆文字(字串)或日期常數值 |
+| **`( )`** | 小括號 | `WHERE id IN (1, 2, 3)` / `SELECT COUNT(*) FROM users;` | 1. 函式參數包覆 2. 改變運算優先順序 3. 包覆子查詢或 `IN` 清單 |
+|||||
+</script></section>
+<section data-markdown><script type="text/template">
+## SQL 常用標點與符號格式(2/2)
+
+| **符號** | **名稱** | **用途說明** | **範例** |
+| :--- | :--- | :--- | :--- |
+| **`" "` / `[ ]`** | 雙引號 / 中括號 | `SELECT "Order Date", [User Name] FROM orders;` | 包覆包含空白、特殊字元或與關鍵字撞名的**資料表/欄位名稱**(識別字) |
+| **`*`** | 星號 | `SELECT * FROM products;` | 代表「所有欄位」，或作為乘法運算子 |
+| **`.`** | 句點 | `SELECT users.id, orders.amount FROM ...` | 連接「資料庫.資料表.欄位」，用來明確指定欄位所屬來源(避免多表查詢衝突) |
+| **`--` / `/* */`** | 註解符號 | `-- 查詢啟用會員` | `--` 為單行註解；`/* ... */` 為多行註解，執行時會被資料庫忽略 |
+|||||
+</script></section>
+<section data-markdown><script type="text/template">
+## SQL 運算子與比較符號格式
+
+| **類別** | **常用符號** | **用途說明** | **範例** |
+| :--- | :--- | :--- | :--- |
+| **比較運算** | `=`, `!=` 或 `<>`, `>`, `<`, `>=`, `<=` | 條件比對(`<>` 為標準 SQL 的「不等於」寫法) | `WHERE price >= 100 AND status <> 'deleted'` |
+| **空值判斷** | `IS NULL`, `IS NOT NULL` | 判斷欄位是否為空值(**不可**寫成 `= NULL`) | `WHERE phone IS NOT NULL` |
+| **模糊比對** | `LIKE` 搭配 `%` 與 `_` | `%` 代表零個或多個任意字元；`_` 代表單一任意字元 | `WHERE name LIKE '王%'`(姓王的所有人) |
+| **範圍比對** | `BETWEEN ... AND ...` | 篩選介於兩個值之間的資料(包含頭尾邊界值) | `WHERE age BETWEEN 18 AND 65` |
+|||||
+</script></section>
+<section data-markdown><script type="text/template">
+## 標準的 SQL 註解語法(1/2)
+- 單行註解(--)
+	- 使用兩個連字號 -- 開頭，後方的文字直到該行結束都會被資料庫忽略
+
+<pre><code data-trim data-line-numbers>-- 這是一段單行註解，用來說明下方的查詢
+SELECT id, name 
+FROM users -- 也可以寫在程式碼的同一行後方
+WHERE active = 1;
+</code></pre>
+</script></section>
+<section data-markdown><script type="text/template">
+## 標準的 SQL 註解語法(2/2)
+- 多行註解(/* ... */)
+	- 使用 /* 開頭並以 */ 結尾，可跨越多行
+	- 支援安插在 SQL 語句的中間
+<pre><code data-trim data-line-numbers>/* 
+   這是 SOL 程式碼多行註解，如同上一行是使用 /* 開頭
+   作者：Admin
+   用途：建立商品資料表 
+使用 */ -- 做為結束註解(在 */ 之後使用 -- 單行註解來註解 "做為結束註解"，否則程式會出錯) 
+CREATE TABLE products (
+    id INTEGER PRIMARY KEY,
+    price /* 單價(新台幣) */ REAL NOT NULL
+);
+</code></pre>
+</script></section>
+<section data-markdown><script type="text/template">
+## Comment in metadata structure
+| **Database** | **Supports** | **Add Comments** |
+|---|---|---|
+| **MySQL / MariaDB** | **Yes** (Inline `COMMENT` clause) | Add `COMMENT 'text'` directly inside `CREATE TABLE` or `ALTER TABLE`. |
+| **PostgreSQL / Oracle** | **Yes** (`COMMENT ON`) | Run a separate DDL command: `COMMENT ON TABLE` or `COMMENT ON COLUMN`. |
+| **SQLite** | **No** | Does not store metadata comments. Use inline `--` or `/* */` inside your `CREATE TABLE` script instead (SQLite preserves these comments inside its `sqlite_master` schema table). |
+| **MS SQL Server** | **No** | Uses a system stored procedure (`sp_addextendedproperty`) instead of a `COMMENT` clause. |
+||||
+</script></section>
+<section data-markdown><script type="text/template">
+## T-SQL/SQLite 語法差異(1/2)
+| **T-SQL** | **SQLite** | **Feature** |
+| :--- | :--- | :--- |
+| `INT IDENTITY(1,1)` | `INTEGER AUTOINCREMENT` | **Auto-incrementing** |
+| `SELECT TOP 10 * FROM users` | `SELECT * FROM users LIMIT 10` | **Limit Row Count** |
+| `ORDER BY id OFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY` | `ORDER BY id LIMIT 10 OFFSET 20` | **Pagination (Offset)** |
+| `GETDATE()` or `SYSDATETIME()` | `CURRENT_TIMESTAMP` or `datetime('now')` | **Current Date/Time** |
+| `ISNULL(col, 'default')` or `COALESCE()` | `IFNULL(col, 'default')` or `COALESCE()` | **Handle NULL Values** |
+| `first_name + ' ' + last_name` or `CONCAT()` | `first_name \|\|` ' ' `\|\| last_name` | **String Concatenation** |
+||||
+</script></section>
+<section data-markdown><script type="text/template">
+## T-SQL/SQLite 語法差異(1/2)
+| **T-SQL** | **SQLite** | **Feature** |
+| :--- | :--- | :--- |
+| `BIT` (`1` or `0`) | `INTEGER` (`1` or `0`, or `TRUE`/`FALSE` aliases) | **Boolean Values** |
+| `EXEC sp_addextendedproperty ...` | Inline `--` or `/* */` inside `CREATE TABLE` | **Table/Column Comments** |
+| `MERGE INTO ...` | `INSERT INTO ... ON CONFLICT DO UPDATE` (Upsert) | **Insert or Update** |
+| Full `ALTER TABLE` support | Limited `ALTER TABLE` (`ADD`, `RENAME`, `DROP COLUMN` only) | **Drop/Alter Columns** |
+| `RIGHT JOIN` and `FULL OUTER JOIN` | Supported (added in SQLite 3.39.0) | **Right / Full Outer Join** |
+||||
+</script></section>
+</section><!--end block-->
+
+<section><!--start block-->
+<section data-markdown><script type="text/template">
+# New a Database
+</script></section>
+<section data-markdown><script type="text/template">
+## HeidiSQL 新增 SQLite 資料庫(1/4)
+- 在 HeidiSQL 工作階段管理員按下**新增**按鈕
+![](/images/db/heidiSQL3.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## HeidiSQL 新增 SQLite 資料庫(2/4)
+- 命名要連結資料庫的名稱 ≫ 網路類型點選 **SQLite**
+![](/images/db/heidiSQL4.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## HeidiSQL 新增 SQLite 資料庫(3/4)
+- 點選藍色三角形 ≫ 加入資料庫檔案 
+![](/images/db/newSQLitedb.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## HeidiSQL 新增 SQLite 資料庫(4/4)
+- 瀏覽資料庫儲存的資料夾 ≫ 輸入資料庫名稱([drill.db](../src/db/drill.db))
+![](/images/db/newSQLitedb2.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## 使用文字編輯器新增 SQLite 資料庫
+- 使用文字編輯器建立一個 [empty.db](../src/db/empty.db) 檔案
+	1. Win + R ≫ 輸入 notepad ≫ 開啟 "記事本" 後，將空白的記事本按 Ctrl + s 存檔
+	2. 將檔案儲存在自己規劃的目錄，注意附檔名必須是 filename.db，例如，empty.db，**不是 empty.db.txt**
+	3. 開啟檔案總管 ≫ 點選 "選單"中 **...** ≫ 選項 ≫ 檢視 ≫ 取消勾選 **"隱藏已知檔案類型的副檔名"**
+![](/images/db/newSQLitedb3.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## HeidiSQL 新增 SQL Server 資料庫
+- 連線 Microsoft SQL Server 資料庫 ≫ 在連線的資料庫名稱上方按下滑鼠右鍵 ≫ 建立新的(M) ≫ 資料庫 ≫ 輸入資料庫名稱
+![](/images/db/newMSdb.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## SSMS 新增 SQL Server 資料庫
+1. 使用 SSMS 連線 Microsoft SQL Server 資料庫 
+2. "資料庫" 上方按下滑鼠右鍵 ≫ 新增資料庫 ≫ 輸入資料庫名稱
+![](/images/db/newMSdb2.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## SSMS 新增 SQL Server 資料庫
+3. 輸入資料庫名稱(drill) ≫ 按下確定
+![](/images/db/newMSdb3.png)
+</script></section>
+<section data-markdown><script type="text/template">
+# Loading Northwind DB
+</script></section>
+<section data-markdown><script type="text/template">
+## Northwind DB with SSMS(1/8)
+- 下載 [Northwind(北風)](https://github.com/microsoft/sql-server-samples/tree/master/samples/databases/northwind-pubs) Database or [北風中文版](https://github.com/topcattw/NorthwindChinese)
+![](/images/db/northdb.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## Northwind DB with SSMS(2/8)
+- 登入 SQL Server ≫ 點選**資料庫** ≫ 按滑鼠右鍵 ≫ 新增資料庫
+![](/images/db/northdb2.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## Northwind DB with SSMS(3/8)
+-  輸入 **Northwind** 資料庫名稱 ≫ 按**確定**按鈕
+![](/images/db/northdb3.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## Northwind DB with SSMS(4/8)
+-  點選 **Northwind** 資料庫 ≫ 點選**新增查詢**按鈕
+![](/images/db/northdb4.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## Northwind DB with SSMS(5/8)
+- 將下載的 instnwnd.sql 拖曳到新增查詢畫面中
+![](/images/db/northdb5.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## Northwind DB with SSMS(6/8)
+-  點選上方**執行**按鈕，執行 instnwnd.sql 這個內部的 SQL 指令
+![](/images/db/northdb6.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## Northwind DB with SSMS(7/8)
+- 在**訊息**欄位顯示**命令已成功完成**就表示已經載入 Northwind 資料庫
+![](/images/db/northdb7.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## Northwind DB with SSMS(8/8)
+-  關閉所有查詢視窗 ≫ 點選左方**資料表**，顯示 Northwind 內的所有資料表
+![](/images/db/northdb8.png)
+</script></section>
+<section data-markdown><script type="text/template">
+# Loading NorthwindChinese
+</script></section>
+<section data-markdown><script type="text/template">
+## 載入北風中文版(1/5)
+- 新增一個名為**北風中文版**資料庫至 SSMS
+![](/images/db/northTW.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## 載入北風中文版(2/5)
+- 拖曳下載的 NorthwindChinese.sql 至 SSMS ≫ 修改 USE [NorthwindChinese] 為 **USE [北風中文版]**
+![](/images/db/northTW2.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## 載入北風中文版(3/5)
+- 按下上方**執行**按鈕
+![](/images/db/northTW3.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## 載入北風中文版(4/5)
+- 顯示**已成功執行查詢**
+![](/images/db/northTW4.png)
+</script></section>
+<section data-markdown><script type="text/template">
+## 載入北風中文版(5/5)
+- 執行查詢指令(**SELECT * FROM Customers;**)，看看是否有中文的資料
+![](/images/db/northTW5.png)
+</script></section>
+</section><!--end block-->
+
+<section><!--start block-->
+<section data-markdown><script type="text/template">
+# DDL
+</script></section>
+<section data-markdown><script type="text/template">
+## Data Definition Language
+| Clause | Syntax | Description |
+| :--- | :--- | :--- |
+| **CREATE** | CREATE TABLE table_name (col_name1 datatype, col_name2 datatype, ...); | 建立資料庫物件(如 table, index, views, triggers)|
+| **DROP** | DROP TABLE table_name; | 永久刪除整個資料庫物件(包含結構與內部所有資料)|
+| **ALTER** | ALTER TABLE table_name ADD col_name datatype; | 修改現有資料庫物件的結構(如新增、刪除或修改欄位)|
+| **TRUNCATE** | TRUNCATE TABLE table_name; | 快速清空資料表中的所有資料列，但保留資料表結構與欄位|
+| **COMMENT** | COMMENT ON TABLE table_name IS 'description'; | 為資料庫物件(如資料表或欄位)新增說明或註解文字|
+| **RENAME** | ALTER TABLE old_name RENAME TO new_name; | 變更現有資料庫物件(如資料表或欄位)的名稱|
+|||
+</script></section>
+<section data-markdown><script type="text/template">
+## CREATE TABLE Statement
+<pre><code data-trim>CREATE TABLE [IF NOT EXISTS] [schema_name].table_name (
+	column_1 data_type PRIMARY KEY, --- 設定為 Primary Key
+	column_2 data_type NOT NULL, --- 不可空值
+	column_3 data_type DEFAULT 0, --- 欄位預設值是 0
+	table_constraints --- 限制條件在進階的 SQL 詳細說明
+) [WITHOUT ROWID];</code></pre>
+- **中括號([])是表示選項**，可寫或者可不寫，[schema_name]. 表示資料庫的檔名
+- 資料型態(data type)依照欄位的屬性設計正確的資料型態，例如：INT, CHAR, NVARCHAR
+- PRIMARY KEY 是限制所有輸入的資料列，**必須遵循唯一性、不可空值的特性的欄位**
+- [WITHOUT ROWID]資料庫會自動編號，不需要再重複撰寫 
+</script></section>
+<section data-markdown><script type="text/template">
+## SOLite/T-SQL 資料型態對照表(1/2)
+
+| **分類** | **SQLite <br/>資料型態** | **SQLite 寫法** | **T-SQL <br/>資料型態** |
+|---| :---: |---|---|
+| **整數** | `INTEGER` | `INTEGER`, `INT`, `TINYINT`, `BIGINT` | `TINYINT`, `SMALLINT`, `INT`, `BIGINT` |
+| **浮點數** | `REAL` | `REAL`, `FLOAT`, `DOUBLE` | `FLOAT`, `REAL` |
+| **精確小數** | `NUMERIC` / `REAL` | `DECIMAL(p,s)`, `NUMERIC(p,s)` | `DECIMAL(p,s)`, `NUMERIC(p,s)`, `MONEY` |
+| **一般字串** | `TEXT` | `TEXT`, `VARCHAR(n)`, `CHAR(n)` | `CHAR(n)`, `VARCHAR(n)`, `VARCHAR(MAX)` |
+|||||
+</script></section>
+<section data-markdown><script type="text/template">
+## SOLite/T-SQL 資料型態對照表(2/2)
+
+| **分類** | **SQLite <br/>資料型態** | **SQLite 寫法** | **T-SQL <br/>資料型態** |
+|---| :---: |---|---|
+| **Unicode 字串** | `TEXT` | `TEXT`, `NVARCHAR(n)`, `NCHAR(n)` | `NCHAR(n)`, `NVARCHAR(n)`, `NVARCHAR(MAX)` |
+| **日期與時間** | `TEXT` / `REAL` / `INTEGER` | `DATE`, `DATETIME`, `TIMESTAMP` | `DATE`, `TIME`, `DATETIME`, `DATETIME2` |
+| **布林值** | `INTEGER` | `BOOLEAN`, `BOOL` | `BIT` |
+| **二進位資料** | `BLOB` | `BLOB` | `BINARY(n)`, `VARBINARY(n)`, `VARBINARY(MAX)` |
+|||||
+</script></section>
+<section data-markdown><script type="text/template">
+## CREATE TABLE
+- 在資料庫建立一個資料表，資料表名稱命名為 customers
+<pre><code data-trim data-line-numbers>--- SQLite3 version
+CREATE TABLE customers ( /* 顧客資料表設計目的是紀錄顧客的個人資料 */
+    customer_id INTEGER PRIMARY KEY AUTOINCREMENT, -- 自動產生客戶編號，作為 Primary Key
+    customer_name NVARCHAR(50), -- 設定 50 字元儲存客戶姓名
+    city NVARCHAR(50),
+    address NVARCHAR(100)
+);
+</code></pre>
+<pre><code data-trim data-line-numbers>--- T-SQL version
+CREATE TABLE customers ( /* 顧客資料表設計目的是紀錄顧客的個人資料 */
+    customer_id INTEGER IDENTITY (1,1) PRIMARY KEY, -- 自動產生客戶編號，作為 Primary Key
+    customer_name NVARCHAR(50), -- 設定 50 字元儲存客戶姓名
+    city NVARCHAR(50),
+    address NVARCHAR(100)
+);
+</code></pre>
+</script></section>
+<section data-markdown><script type="text/template">
+## 修改既有資料表的資料型態(1/3)
+- SQLite 不支援直接修改已經設計完成資料表內部的資料型態，必須要新建一個新的資料表，
+複製舊有資料表的所有資料，最後重命名、刪除資料表等步驟
+	1. 重新建立一個新資料型態的資料表
+
+<pre><code data-trim data-line-numbers>--- SQLite3 version
+--- 1. 重新建立一個新資料型態的資料表
+CREATE TABLE customers_new ( /* 顧客資料表設計目的是紀錄顧客的個人資料 */
+    customer_id INTEGER PRIMARY KEY AUTOINCREMENT, -- 自動產生客戶編號，作為 Primary Key
+    customer_name NVARCHAR(100), -- 設定 100 字元儲存客戶姓名
+    grender NVARCHAR(30) NOT NULL, /* 建議 TEXT 改為 NVARCHAR 或 NVARCHAR */
+    email NVARCHAR(255) NOT NULL UNIQUE,
+    cell_phone NVARCHAR(20) NOT NULL,
+    city NVARCHAR(50),
+    address NVARCHAR(100)
+);
+</code></pre>
+</script></section>
+<section data-markdown><script type="text/template">
+## 修改既有資料表的資料型態(2/3)
+2. 複製舊有 customers 資料表的所有資料到新的 customers_new 資料表
+
+<pre><code data-trim data-line-numbers>--- SQLite3 version
+--- 2. 複製舊有資料表到新的資料表
+INSERT INTO customers_new (customer_name, grender, email, cell_phone, city, address)
+SELECT customer_name, grender, email, cell_phone, city, address FROM customers;
+</code></pre>
+3. 刪除 舊有 customers 資料表後，重新命名新資料表為 customers
+
+<pre><code data-trim data-line-numbers>--- SQLite3 version
+--- 3. 刪除及重新命名資料表
+DROP TABLE customers;
+ALTER TABLE customers_new RENAME TO customers;
+</code></pre>
+</script></section>
+<section data-markdown><script type="text/template">
+## 修改既有資料表的資料型態(3/3)
+- 前面所描述的步驟彙整成最終版的 SQLite3 原始程式碼
+
+<pre><code data-trim data-line-numbers>--- SQLite3 version
+PRAGMA foreign_keys OFF --- 與 T-SQL 的差異
+BEGIN TRANSACTION;
+--- 1. 重新建立一個新資料型態的資料表
+CREATE TABLE customers_new ( /* 顧客資料表設計目的是紀錄顧客的個人資料 */
+    customer_id INTEGER PRIMARY KEY AUTOINCREMENT, -- 自動產生客戶編號，作為 Primary Key
+	--- customer_id INTEGER IDENTITY(1,1) PRIMARY KEY, --- 與 T-SQL 的差異
+    customer_name NVARCHAR(100), -- 設定 100 字元儲存客戶姓名
+    grender NVARCHAR(30) NOT NULL, /* 建議 TEXT 改為 NVARCHAR 或 NVARCHAR */
+    email NVARCHAR(255) NOT NULL UNIQUE,
+    cell_phone NVARCHAR(20) NOT NULL,
+    city NVARCHAR(50),
+    address NVARCHAR(100)
+);
+--- 2. 複製舊有資料表到新的資料表
+INSERT INTO customers_new (customer_name, grender, email, cell_phone, city, address)
+SELECT customer_name, grender, email, cell_phone, city, address FROM customers;
+--- 3. 刪除及重新命名資料表
+DROP TABLE customers;
+ALTER TABLE customers_new RENAME TO customers;
+--- EXEC sp_rename 'customers_new', 'customers'; --- 與 T-SQL 的差異
+COMMIT;
+PRAGMA foreign_keys ON --- 與 T-SQL 的差異
+</code></pre>
+</script></section>
+<section data-markdown><script type="text/template">
+## 修改既有資料表的資料型態 T-SQL 版本
+<pre><code data-trim data-line-numbers>--- T-SQL version
+USE [drill]
+BEGIN TRANSACTION;
+--- 1. 重新建立一個新資料型態的資料表
+CREATE TABLE customers_new ( /* 顧客資料表設計目的是紀錄顧客的個人資料 */
+    customer_id INTEGER IDENTITY(1,1) PRIMARY KEY, -- 自動產生客戶編號，作為 Primary Key
+    customer_name NVARCHAR(100), -- 設定 100 字元儲存客戶姓名
+    grender NVARCHAR(30) NOT NULL, /* 建議 TEXT 改為 NCHAR 或 NVARCHAR */
+    email NVARCHAR(255) NOT NULL UNIQUE,
+    cell_phone NVARCHAR(20) NOT NULL,
+    city NVARCHAR(50),
+    address NVARCHAR(100)
+);
+--- 2. 複製舊有資料表到新的資料表
+INSERT INTO customers_new (customer_name, grender, email, cell_phone, city, address)
+SELECT customer_name, grender, email, cell_phone, city, address FROM customers;
+--- 3. 刪除及重新命名資料表
+DROP TABLE customers;
+EXEC sp_rename 'customers_new', 'customers';
+COMMIT;
+</code></pre>
+</script></section>
+<section data-markdown><script type="text/template">
+## ALTER/ADD COLUMN
+- 在 customers 加入 grender, email, cell_phone **欄位(column)**
+	- SQLite 不支援一次加入多個欄位，必須個別加入
+<pre><code data-trim data-line-numbers>--- SQLite version
+/* SQLite 必須一一加入或加入，不能使用多個 ADD 和，號一次加入或刪除多個欄位的功能 */
+ALTER TABLE customers ADD grender TEXT; --- SQLite 無法使用 ADD 加 constraint 
+ALTER TABLE customers ADD email TEXT;
+ALTER TABLE customers ADD cell_phone TEXT;
+</code></pre>
+	- Microsoft SQL Server 支援一次加入多個欄位
+	- T-SQL已逐步棄用 TEXT，且 TEXT 無法直接設定 UNIQUE 條件約束
+<pre><code data-trim data-line-numbers>--- T-SQL version
+ALTER TABLE customers 
+ADD grender TEXT NOT NULL, /* 建議 TEXT 改為 NVARCHAR 或 NVARCHAR */
+    email NVARCHAR(255) NOT NULL UNIQUE,
+    cell_phone NVARCHAR(20) NOT NULL;
+</code></pre></code></pre>
+</script></section>
+<section data-markdown><script type="text/template">
+## ALTER/DROP COLUMN
+- 刪除 customers Table 的 city, grender, cell_phone 欄位
+	- SQL 語法**英文字母大、小寫沒有分別**，都視為相同名稱
+	- SQLite 不支援一次刪除多個欄位，必須個別刪除
+<pre><code data-trim data-line-numbers>--- SQLite version
+ALTER TABLE customers DROP CITY; --- 欄位名稱不分大小寫
+ALTER TABLE customers DROP COLUMN grender; --- COLUMN 指令可加，可不加
+ALTER TABLE customers DROP Cell_Phone;
+</code></pre>
+	- Microsoft SQL Server 支援一次刪除多個欄位
+<pre><code data-trim data-line-numbers>/* T-SQL version */
+ALTER TABLE customers 
+DROP COLUMN CITY, grender, Cell_phone; --- 欄位名稱不分大小寫
+</code></pre>
+</script></section>
+<section data-markdown><script type="text/template">
+## 實作練習
+- 請自己製作一個空的 SQLite 資料庫，命名為 drill.db
+- 使用 HeidiSQL 開啟 drill.db 資料庫，在查詢視窗中執行下面的 SQL 指令
+<pre><code data-trim data-line-numbers>CREATE TABLE customers ( /* 顧客資料表設計目的是紀錄顧客的個人資料 */
+	customer_id INTEGER PRIMARY KEY AUTOINCREMENT, -- 自動產生客戶編號，作為 Primary Key
+	customer_name NVARCHAR(100) NOT NULL, -- 設定 100 字元儲存客戶姓名
+	city NVARCHAR(50),
+	address NVARCHAR(100)
+);</code></pre>
+- 請使用 ALTER, ADD 指令在 customers Table 中加入 "性別", "Email", "電話" 欄位
+- 請使用 DROP 指令在 customers Table 中刪除 "city" 欄位
+</script></section>
+</section><!--end block-->
+
+<section><!--start block-->
+<section data-markdown><script type="text/template">
+# DML
+</script></section>
+<section data-markdown><script type="text/template">
+## Data Manipulation Language
+| Clause | Syntax | Description |
+| :--- | :--- | :--- |
+| **INSERT** | INSERT INTO table_name (col_name1, col_name2, ...) VALUES (val1, val2, ...); | 在資料表中新增一筆或多筆資料列 |
+| **UPDATE** | UPDATE table_name SET col_name1 = val1, col_name2 = val2, ... <br />WHERE condition; | 修改資料表中符合條件的現有資料列內容 |
+| **DELETE** | DELETE FROM table_name WHERE condition; | 刪除資料表中符合條件的特定資料列(保留資料表結構) |
+|||
+</script></section>
+<section data-markdown><script type="text/template">
+## Insert statement
+- 插入一筆資料(row)到某一個資料表
+	- 插入欄位的順序不需要按照資料表結構中欄位的順序排列
+<pre><code data-trim>INSERT INTO table_name (column1, column3 , column2, ...)
+VALUES (value1,	value2 ,...);</code></pre>
+- 插入多筆資料(multiple rows)到某一個資料表
+	- **注意最後一筆的 Value 不能再使用 , 號分隔**
+<pre><code data-trim>INSERT INTO table_name (column1, column3 , column2, ...)
+VALUES 
+	(value1,value2 , ...),
+	(value1,value2 , ...),
+	...
+	(value1,value2 , ...);
+</code></pre>
+</script></section>
+<section data-markdown><script type="text/template">
+## Insert Values Into Table
+- 查詢 Table 建立的 SQL 語法及資料結構
+<pre><code data-trim data-line-numbers>--- SQLite version
+SELECT sql
+FROM sqlite_master 
+WHERE type = 'table' AND name = 'customers';</code></pre>
+- 依照上面查詢所得到 Table 的資料結構插入多筆資料到 customers 資料表
+<pre><code data-trim data-line-numbers>INSERT INTO customers (customer_name, grender, cell_phone, email, city, address)
+VALUES
+('布尚雪', '女', '0928-123897', 'jenny.bu@yahoo.com.tw', '台中縣', '三民路三段129號'),
+('柯吉霸', '男', '0978-568497', 'john@gmail.com', '高雄市', '中山路三段56號'),
+('賴吉賽', '男', '0928-568159', 'lai650101@hotmail.com', '台北市', '重慶南路三段894號'),
+('顧梅卿', '女', '0938-598458', 'maria.gu@gmail.com', '台中縣', '文心路五段280巷28弄17號4樓'),
+('顧伯明', '其他', '0958-456125', 'dennis@yahoo.com.tw', '新竹市', '林森路四段23巷1號'),
+('布尙頒', '中性/非二元', '0984-458156', 'syndi@mail.ntu.edu.tw', '台北市', '南京東路二段408號');
+</code></pre>
+</script></section>
+<section data-markdown><script type="text/template">
+## UPDATE statement
+<pre><code data-trim>UPDATE table_name
+SET column_1 = new_value_1,
+    column_2 = new_value_2
+WHERE
+    search_condition 
+ORDER column_or_expression
+LIMIT row_count OFFSET offset;</code></pre>
+- 更新欄位1, 欄位2, 欄位3, ... 的資料
+- SET clause 設定欄位更新的內容值(Values)
+- WHERE 設定條件式，符合條件的 ROWS 更新指定欄位的內容值(Values)
+- LIMIT, OFFSET 指定某幾筆資料列內的欄位內容值(Values)，非整個欄位更新
+</script></section>
+<section data-markdown><script type="text/template">
+## UPDATE statement examples
+- Update 一個欄位的資料
+	- 把 customers 資料表 city = '台中縣' 的欄位更新為 '台中市'
+<pre><code data-trim data-line-numbers>UPDATE customers
+SET city = '台中市'
+WHERE city = '台中縣'
+	</code></pre>
+- Update 多個欄位的資料
+	- 把住在台中市的顧梅卿更新為 '彰化縣'，地址欄位改成'中山路三段310號2樓'
+<pre><code data-trim data-line-numbers>UPDATE customers
+SET city = '彰化縣', address = '中山路三段310號2樓'
+WHERE city = '台中市' AND customer_name = '顧梅卿';
+SELECT customer_name AS 姓名, city AS 縣市名稱, address AS 地址
+FROM customers
+WHERE city = '彰化縣' AND customer_name = '顧梅卿';
+</code></pre>
+</script></section>
+<section data-markdown><script type="text/template">
+## DELETE statement
+<pre><code data-trim>DELETE FROM table_name
+WHERE search_condition
+ORDER BY criteria
+LIMIT row_count OFFSET offset;</code></pre>
+- 刪除一筆或多筆(rows)的資料
+- WHERE 設定條件式，符合條件的 ROWS 更新指定欄位的內容值(Values)
+- ORDER BY 是依照排序的規則，遞增(ASC, ascending)或遞減(DESC, descending)
+- LIMIT, OFFSET 指定某幾筆資料列內的欄位內容值(Values)，非整個欄位更新
+</script></section>
+<section data-markdown><script type="text/template">
+## DELETE ROWS Data(1/2)
+- 先建立一份新的資料表，提供給 DELETE statement 作為資料操作的練習
+	- 參考[修改既有資料表的資料型態](#/2/8)的程式碼，建立 del_customers 資料表
+
+<pre><code data-trim data-line-numbers>--- SQLite version
+--- 1. 重新建立一個新資料型態的資料表
+CREATE TABLE del_customers ( /* 顧客資料表設計目的是紀錄顧客的個人資料 */
+	customer_id INTEGER PRIMARY KEY AUTOINCREMENT, -- 自動產生客戶編號，作為 Primary Key
+	--- customer_id INTEGER IDENTITY(1,1) PRIMARY KEY, --- 與 T-SQL 的差異
+	customer_name NVARCHAR(100), -- 設定 100 字元儲存客戶姓名
+	grender NVARCHAR(30) NOT NULL, /* 建議 TEXT 改為 NVARCHAR 或 NVARCHAR */
+	email NVARCHAR(255) NOT NULL UNIQUE,
+	cell_phone NVARCHAR(20) NOT NULL,
+	city NVARCHAR(50),
+	address NVARCHAR(100)
+);
+--- 2. 複製舊有資料表到新的資料表
+INSERT INTO del_customers (customer_name, grender, email, cell_phone, city, address)
+SELECT customer_name, grender, email, cell_phone, city, address FROM customers;
+</code></pre> 
+</script></section>
+<section data-markdown><script type="text/template">
+## DELETE ROWS Data(2/2)
+- 先檢查 del_customers Table 的資料筆數、內容
+<pre><code data-trim data-line-numbers>SELECT *
+FROM del_customers;
+</code></pre>
+- 刪除符合 WHERE 條件設定的資料列
+<pre><code data-trim data-line-numbers>/* 刪除 customer_id = 1 的這一筆資料 */
+DELETE FROM del_customers
+WHERE customer_id = 1; 
+/* 刪除 customer_id = 1 的這一筆資料 */
+DELETE FROM del_customers
+WHERE customer_name LIKE '顧%'; --- 單一字元是 "_" underline
+/* 刪除 del_customers 所有資料(通用) */
+DELETE FROM del_customers 
+/* T-SQL version 刪除 del_customers 所有資料 */
+/* TRUNCATE TABLE del_customers; */
+</code></pre>
+</script></section>
+</section><!--end block-->
+
+<section><!--start block-->
+<section data-markdown><script type="text/template">
+# DQL
 </script></section>
 <section data-markdown><script type="text/template">
 ## 何謂查詢(Query)
 - 在中文的文字解釋中，查詢與搜尋意思相近？<br />意思是<b>找</b>資料
 <li class="fragment roll-in">而英文(資料庫)的<b>查詢(Query)與搜尋(Search)不盡相同</b>
-<li class="fragment roll-in"><b>查詢(Query)</b>是資料表的搜尋功能，可以在資料表中<b>找出符合條件的紀錄資料，以便進行分析或計算。</b>
-<li class="fragment roll-in"><b>篩選(Filter)</b>是指在資料表中，<b>只顯示出需要的紀錄</b>，至於那些不符合條件就隱藏起來。
-<li class="fragment roll-in"><b>排序(Sorting)</b>是將一串資料<b>依照特定的方式進行排列</b>，例如：遞增排序、遞減排序；資料結構中應該有介紹各種不同的排序演算法。
+<li class="fragment roll-in"><b>查詢(Query)</b>是資料表的搜尋功能，可以在資料表中<b>找出符合條件的紀錄資料，以便進行分析或計算</b>
+<li class="fragment roll-in"><b>篩選(Filter)</b>是指在資料表中，<b>只顯示出需要的紀錄</b>，至於那些不符合條件就隱藏起來
+<li class="fragment roll-in"><b>排序(Sorting)</b>是將一串資料<b>依照特定的方式進行排列</b>，例如：遞增排序、遞減排序；資料結構中應該有介紹各種不同的排序演算法
 </script></section>
 <section data-markdown><script type="text/template">
-## Example of SQL(1/2)
-- 在資料庫建立一個資料表，資料表名稱命名為 tbl_customer
-<pre><code data-trim data-line-numbers>CREATE TABLE tbl_customer (
-    customer_id INTEGER PRIMARY KEY NOT NULL,
-    customer_name VARCHAR(50),
-    city VARCHAR(50),
-    adderess VARCHAR(100)
-);
-</code></pre>
+## Data Query Language(1/2)
+| Clause | Syntax | Description |
+| :--- | :--- | :--- |
+| **SELECT** | SELECT col1, col2 FROM table_name; | 指定要查詢並擷取的欄位(使用 * 代表所有欄位) |
+| **FROM** | SELECT col1 FROM table_name; | 指定資料查詢的來源資料表(或透過 JOIN 關聯多張表) |
+| **WHERE** | SELECT * FROM table_name WHERE condition; | 設定篩選條件，在分組前過濾出符合條件的資料列 |
+| **GROUP BY** | SELECT col1, COUNT(*) FROM table_name GROUP BY col1; | 將查詢結果依照指定欄位分組，常搭配聚合函數(如 COUNT、SUM)使用 |
+|||
+</script></section>
+<section data-markdown><script type="text/template">
+## Data Query Language(2/2)
+| Clause | Syntax | Description |
+| :--- | :--- | :--- |
+| **HAVING** | SELECT col1, COUNT(*) FROM table_name GROUP BY col1 HAVING COUNT(*) > 1; | 針對 GROUP BY 分組後的結果進行條件篩選 |
+| **DISTINCT** | SELECT DISTINCT col1 FROM table_name; | 過濾重複的資料值，只回傳不重複的唯一結果 |
+| **ORDER BY** | SELECT * FROM table_name ORDER BY col1 ASC\|DESC; | 將查詢結果依照指定欄位進行升冪(ASC)或降冪(DESC)排序 |
+| **LIMIT** | SELECT * FROM table_name LIMIT 10; | 限制回傳的資料筆數上限(常用於分頁或只看前幾筆資料) |
+|||
+</script></section>
+<section data-markdown><script type="text/template">
+## Example of Query in SQL
 - 從 tbl_customer 資料表中找出客戶**Jenny**的城市名稱及地址
 <pre><code data-trim data-line-numbers>SELECT customer_name, city, address
 FROM tbl_customer
@@ -66,9 +666,9 @@ WHERE  customer_name=‘Jenny’;</code></pre>
 - 請同學使用 HeidiSQL 建立一個 [tbl_customer 資料表](../src/db/customers.sql)，插入多筆資料，並查詢某一位客戶的地址
 <pre><code data-trim data-line-numbers>CREATE TABLE tbl_customer(
 	customer_id INTEGER PRIMARY KEY NOT NULL,
-	customer_name	VARCHAR(50),
-	city	VARCHAR(50),
-	adderess VARCHAR(100)
+	customer_name	NVARCHAR(50),
+	city	NVARCHAR(50),
+	adderess NVARCHAR(100)
 );
 INSERT INTO tbl_customer
 VALUES
@@ -78,9 +678,6 @@ VALUES
 (NULL,'布尙頒', '新竹市', '光復路三段129號');</code></pre>
 - 建立 [Products](../src/db/products.sql), [Orders](../src/db/orders.sql) 資料表且插入多筆商品及訂單的語法 
 </script></section>
-</section><!--end block-->
-
-<section><!--start block-->
 <section data-markdown><script type="text/template">
 # Query in Northwind 
 </script></section>
@@ -132,38 +729,32 @@ INNER JOIN Products ON Orders.商品編號 = Products.商品編號
 ORDER BY 訂單編號
 -- LIMIT 10;</code></pre>
 </script></section>
-<section data-markdown><script type="text/template"></script></section>
 </section><!--end block-->
 
 <section><!--start block-->
 <section data-markdown><script type="text/template">
-# Loading NorthwindChinese
+# DCL/TCL
 </script></section>
 <section data-markdown><script type="text/template">
-## 載入北風中文版(1/5)
-- 新增一個名為**北風中文版**資料庫至 SSMS
-![](/images/db/northTW.png)
+## DCL(Data Control Language)
+| Clause | Syntax | Description |
+| :--- | :--- | :--- |
+| **GRANT** | GRANT SELECT, INSERT ON table_name TO user_name; | 授予特定使用者或角色對資料庫物件的操作權限 |
+| **REVOKE** | REVOKE INSERT ON table_name FROM user_name; | 收回或撤銷已授予特定使用者或角色的資料庫操作權限 |
+|||
 </script></section>
 <section data-markdown><script type="text/template">
-## 載入北風中文版(2/5)
-- 拖曳下載的 NorthwindChinese.sql 至 SSMS ≫ 修改 USE [NorthwindChinese] 為 **USE [北風中文版]**
-![](/images/db/northTW2.png)
+## Transaction Control Language
+| Clause | Syntax | Description |
+| :--- | :--- | :--- |
+| **COMMIT** | COMMIT; | 確認並永久儲存目前交易(Transaction)中所有的資料變更 |
+| **ROLLBACK** | ROLLBACK; | 復原並取消目前交易中尚未提交(Commit)的所有資料變更 |
+| **SAVEPOINT** | SAVEPOINT savepoint_name; | 在交易過程中設定儲存點，允許後續透過 ROLLBACK TO 僅復原至此點 |
+| **SET TRANSACTION** | SET TRANSACTION READ WRITE; | 設定目前交易的屬性與隔離層級(Isolation Level)或存取模式 |
+|||
 </script></section>
-<section data-markdown><script type="text/template">
-## 載入北風中文版(3/5)
-- 按下上方**執行**按鈕
-![](/images/db/northTW3.png)
-</script></section>
-<section data-markdown><script type="text/template">
-## 載入北風中文版(4/5)
-- 顯示**已成功執行查詢**
-![](/images/db/northTW4.png)
-</script></section>
-<section data-markdown><script type="text/template">
-## 載入北風中文版(5/5)
-- 執行查詢指令(**SELECT * FROM Customers;**)，看看是否有中文的資料
-![](/images/db/northTW5.png)
-</script></section>
+<section data-markdown><script type="text/template"></script></section>
+<section data-markdown><script type="text/template"></script></section>
 </section><!--end block-->
 
 </div>
