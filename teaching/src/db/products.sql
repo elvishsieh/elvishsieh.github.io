@@ -1,4 +1,4 @@
-CREATE TABLE Products (
+﻿CREATE TABLE Products (
     商品編號 INTEGER PRIMARY KEY NOT NULL,
     商品名稱 VARCHAR(100) NOT NULL,
     商品分類 VARCHAR(50),

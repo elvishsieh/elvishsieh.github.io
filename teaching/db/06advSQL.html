@@ -20,6 +20,30 @@
 <section data-markdown><script type="text/template"></script></section>
 </section><!--end block-->
 
+<section><!--start block-->
+<section data-markdown><script type="text/template">
+# DCL/TCL
+</script></section>
+<section data-markdown><script type="text/template">
+## DCL(Data Control Language)
+| Clause | Syntax | Description |
+| :--- | :--- | :--- |
+| **GRANT** | GRANT SELECT, INSERT ON table_name TO user_name; | 授予特定使用者或角色對資料庫物件的操作權限 |
+| **REVOKE** | REVOKE INSERT ON table_name FROM user_name; | 收回或撤銷已授予特定使用者或角色的資料庫操作權限 |
+|||
+</script></section>
+<section data-markdown><script type="text/template">
+## Transaction Control Language
+| Clause | Syntax | Description |
+| :--- | :--- | :--- |
+| **COMMIT** | COMMIT; | 確認並永久儲存目前交易(Transaction)中所有的資料變更 |
+| **ROLLBACK** | ROLLBACK; | 復原並取消目前交易中尚未提交(Commit)的所有資料變更 |
+| **SAVEPOINT** | SAVEPOINT savepoint_name; | 在交易過程中設定儲存點，允許後續透過 ROLLBACK TO 僅復原至此點 |
+| **SET TRANSACTION** | SET TRANSACTION READ WRITE; | 設定目前交易的屬性與隔離層級(Isolation Level)或存取模式 |
+|||
+</script></section>
+</section><!--end block-->
+
 </div>
 </div>
 

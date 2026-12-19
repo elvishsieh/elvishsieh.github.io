@@ -18,8 +18,78 @@
 <div class="slides">
 <section><!--start block-->
 <section data-markdown><script type="text/template">
+## Subqueries
+</script></section>
+<section data-markdown><script type="text/template">
 # JOIN
 </script></section>
+<section data-markdown><script type="text/template">
+## JOIN(連結)的類別
+- 自然連結(Natural Join)，又稱為內部連結(Inner Join)
+  - **兩個資料表交集的部分**，換言之，兩個資料表相同的部分
+- 外部連結(Outer Join)
+  - 左側外部連結(Left Outer Join)
+    - **保留左側資料表 + 與右側資料表的交集**
+  - 右側外部連結(Right Outer Join)
+    - **保留右側資料表 + 與左側資料表的交集**
+  - 全外部連結(Full Outer Join)
+    - **兩個資料表的聯集**
+- 交叉聯結(Cross Join)
+  - **左側資料表筆數 × 右側資料表筆數**
+</script></section>
+<section data-markdown><script type="text/template"></script></section>
+<section data-markdown><script type="text/template">
+## ANSI SQL JOIN 的標準(1/2)
+- 依據 ANSI SQL 標準，JOIN 主要包含以下 5 種核心類型
+| JOIN類型 | 說明 | 資料保留 |
+| :--- | :--- | :--- |
+| **INNER JOIN** | 兩表的交集 | 只取出兩張資料表**皆符合條件**的資料 |
+| **LEFT JOIN** |  左表全保留 + 右表交集 | 保留左表全部資料，右表無對應資料則補 `NULL` |
+| **RIGHT JOIN** | 右表全保留 + 左表交集 | 保留右表全部資料，左表無對應資料則補 `NULL` |
+| **FULL JOIN** | 兩表的聯集 | 保留左右兩表所有資料，任一方無對應則補 `NULL` |
+| **CROSS JOIN** | 左表筆數 × 右表筆數 | 產生笛卡兒積(Cartesian Product)，將兩表每一列兩兩配對，不需 `ON` 條件 |
+||||
+</script></section>
+<section data-markdown><script type="text/template">
+## ANSI SQL JOIN 的標準(2/2)
+- 依據 ANSI SQL 標準，JOIN 主要包含以下 5 種核心類型
+| JOIN類型 | 說明 | 資料保留 |
+| :--- | :--- | :--- |
+| **SELF JOIN** | 視使用的聯結類型而定 | 並非獨立關鍵字，而是將同一張資料表透過「不同別名」進行上述的 `INNER` 或 `LEFT JOIN`(常用於查詢員工與直屬主管) |
+||||
+- 實務上也常將「資料表與自己聯結」獨立稱作第 6 種(Self Join)
+</script></section>
+<section data-markdown><script type="text/template">
+## Example of Join Statement(1/3)
+<pre><code data-trim data-line-numbers>  /* Create and Insert value into r_table */
+  CREATE TABLE r_table (
+	A VARCHAR(10),
+	B VARCHAR(10),
+	C VARCHAR(10)
+  );
+
+  INSERT INTO r_table (A,B,C)
+  VALUES
+	('A1', 'B1', 'C1'), -- 注意：所有資料型態是字元，必須要用 '' 單引號框起來
+	('A2', 'B2', 'C2'),
+	('A3', 'B3', 'C3');
+
+  /* Create and Insert value into s_table */
+  CREATE TABLE s_table (
+	C VARCHAR(10),
+	D VARCHAR(10),
+	E VARCHAR(10)
+  );
+
+  INSERT INTO s_table (C, D, E)
+  VALUES
+	('C1', 'D1', 'E1'), -- 注意：所有資料型態是字元，必須要用 '' 單引號框起來
+	('C2', 'D2', 'E2');
+</code></pre>
+</script></section>
+<section data-markdown><script type="text/template"></script></section>
+<section data-markdown><script type="text/template"></script></section>
+<section data-markdown><script type="text/template"></script></section>
 <section data-markdown><script type="text/template"></script></section>
 </section><!--end block-->
 
@@ -42,14 +112,14 @@
 <section data-markdown><script type="text/template">
 ## ALTER/DROP Constraint Column
 - 刪除具有條件約束(Constraint) 的 email 欄位
-	- 查詢系統產生的約束名稱 ≫ 刪除該條件約束 ≫ 刪除欄位 
+	- 查詢系統產生的約束名稱 ≫ 刪除該條件約束 ≫ 刪除欄位
 <pre><code data-trim data-line-numbers>--- T-SQL version
 /* 查詢系統自動產生的 Constraint 名稱 */
-SELECT name 
-FROM sys.key_constraints 
+SELECT name
+FROM sys.key_constraints
 WHERE type = 'UQ' AND parent_object_id = OBJECT_ID('customers');
 /* 刪除條件約束 */
-ALTER TABLE customers 
+ALTER TABLE customers
 DROP CONSTRAINT UQ__customer__AB6E616412345678;
 /* 刪除具有條件約束的欄位 */
 DROP COLUMN email;

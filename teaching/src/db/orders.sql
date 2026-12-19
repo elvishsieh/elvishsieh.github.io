@@ -1,4 +1,4 @@
-CREATE TABLE Orders(
+﻿CREATE TABLE Orders(
     訂單編號 INTEGER PRIMARY KEY NOT NULL,
     商品編號 INT,
     訂單日期 DATE,
