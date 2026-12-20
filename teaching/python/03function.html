@@ -48,7 +48,7 @@ print(sum)
 </script></section>
 <section data-markdown><script type="text/template">
 ## Call functions
-- we'll write functions that print the lyrics of “Happy Birthday Song” 
+- we'll write functions that print the lyrics of “Happy Birthday Song”
 <pre><code data-trim data-line-numbers>def happybirthday(name):
 	print("Happy Birthday to you!")
 	print("Happy Birthday to you!")
@@ -88,7 +88,7 @@ happybirthday("Elvis")
 		string = "The local variable "
 		x = 10
 		print(string + "x is", x)
-		
+
 	varfunction()
 	print(string + "x is", x)
 </code></pre>
@@ -126,7 +126,7 @@ happybirthday("Elvis")
 	from without_main import add
 	def prtTitle():
 		print("__name__ is " + __name__ + ".")
-		
+
 	prtTitle()
 	print(add(1, 2))
 </code></pre>
@@ -154,7 +154,7 @@ happybirthday("Elvis")
 	def prtTitle():
 		print("__name__ is " + __name__ + ".")
 
-	if __name__ == '__main__':		
+	if __name__ == '__main__':
 		prtTitle()
 		print(add(1, 2))
 </code></pre>
@@ -195,13 +195,13 @@ if __name__ == '__main__':
 <section data-markdown><script type="text/template">
 ## Function 實作練習
 - 請撰寫 1 支 $f(x, y) = x^2 + 2xy + y^2$ 的程式碼，函式功能如下
-	- 程式及函示的名稱請自行命名，**參數名稱指定使用 $x, y$ 變數**
+	- 程式及函式的名稱請自行命名，**參數名稱指定使用 $x, y$ 變數**
 	- 在這支程式碼中撰寫主程式來呼叫自行命名的函式，**標題先印出 "This is a '(x+y)^2' function" 文字**
-	- 主程式傳入 2 個引數(argument)，2 個引數的變數、數字自行決定，用以檢視函示計算的結果是否正確?
+	- 主程式傳入 2 個引數(argument)，2 個引數的變數、數字自行決定，用以檢視函式計算的結果是否正確?
 - 請撰寫第 2 支程式碼，呼叫第 1 支函式，函數功能如下
-	- 程式的名稱請自行命名，程式碼首先要印出一行文字 "This is a program for call a **\<your_function_name\>** fuction"
+	- 程式的名稱請自行命名，程式碼首先要印出一行文字 "This is a program for call a **\<your_function_name\>** function"
 	- 程式碼呼叫第 1 支函式，傳入 2 個引數(argument)，2 個引數的變數、數字自行決定，再次檢驗計算的結果是否正確?
-	- **檢視是否有超出預期的顯示結果?如果有，如何解決?**
+	- **檢視是否有超出預期的顯式結果?如果有，如何解決?**
 </script></section>
 </section><!--end block-->
 
@@ -368,15 +368,15 @@ def circle(radius):
 </script></section>
 <section data-markdown><script type="text/template">
 ## Document in Python(1/2)
-- A docstring is **a string at the beginning of a function that explains the interface** ("doc" is short for "documentation"). 
+- A docstring is **a string at the beginning of a function that explains the interface** ("doc" is short for "documentation").
 - By convention, **docstrings are triple-quoted strings**, also known as multiline strings because the triple quotes allow the string to span more than one line.
 <pre><code data-trim data-line-numbers>def polyline(n, length, angle):
     """Draws line segments with the given length and angle between them.
-    
+
     n: integer number of line segments
     length: length of the line segments
     angle: angle between segments (in degrees)
-    """    
+    """
     for i in range(n):
         forward(length)
         left(angle)</code></pre>
