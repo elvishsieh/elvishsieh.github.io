@@ -1,0 +1,43 @@
+---
+title: Database Management System
+subtitle: |
+        ![](/images/qrCode/dbQRcode.png) <br/> 謝文仲 <br/> [Elvis Hsieh](mailto:elvis.hsieh.gmail.com) / <elvis.hsieh@gmail.com>
+---
+
+# 資料庫簡介
+
+## 評分標準(Grading)
+- 出席率：  20%
+- 課程作業： 20%
+- 期中考： 30%
+- 期末考： 30%
+
+## 課程大綱(Syllabus)
+- [Ch01-Introduction](./01intro.html)
+- [Ch02-Microsoft SQL Server](./02msSQL.html)
+- [Ch03-Relational Database Design](./03relational.html)
+- [Ch04-Introduction to SQL(Basic Operations)](./04sql.html)
+- [Ch05-Intermediate SQL(Join, View)](./05medSQL.html)
+- [Ch06-Advanced SQL(Index, Trigger)](./06advSQL.html)
+- [Ch07-Application using MS SQL with Python](./07pySQL.html)
+- [附錄A-SQLlite](./sqlite.html)
+- [附錄B-Access](./access.html)
+
+# 教科書與參考書
+
+## 教科書 & 參考書
+- Textbook
+	- 圖解資料庫系統理論－使用SQL Server實作
+	- Author: 李春雄
+	- Publisher: 全華圖書股份有限公司; 第5版 修訂版(9 月, 2024)
+	- ISBN-13: 978-626-401-113-6
+- Reference
+	- Database System Concepts
+	- Author: Abraham Silberschatz, Henry F. Korth, S. Sudarshan
+	- Publisher: McGraw Hill Education(7th Edition, 2020)
+
+## 注意事項
+- 儘可能不要缺席，缺席可能會跟不上進度
+- 基本觀念務必建立清楚，動手實作才不至於手足無措
+- 實作時間務必要自己實際操作
+- 有任何問題，請隨時舉手發問

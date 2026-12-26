@@ -1,0 +1,103 @@
+project:
+  type: website
+  # output-dir: d:\github\elvishsieh.github.io
+  output-dir: output
+  render: 
+    - "*.qmd"
+    - "teaching/*.qmd"
+website:
+  title: "Elvis Hsieh's Personal Website"
+  favicon: images/elogo.ico
+  page-navigation: true
+  back-to-top-navigation: true
+  reader-mode: false
+  navbar:
+    # background: primary
+    logo: "images/logo.png"
+    logo-alt: "Elvis Hsieh Logo"
+    title: false
+    left:
+      - href: index.qmd
+        text: Home
+      - sidebar:enote
+      - sidebar:tutorials
+      - sidebar:multimedia
+      - sidebar:blog
+      - about.qmd
+
+    tools:
+      - icon: github
+        menu:
+          - text: Website
+            href:  https://elvishsieh.github.io
+          - text: Source codes
+            href:  https://github.com/elvishsieh
+      - icon: envelope
+        href: mailto:elvis.hsieh@gmail.com
+
+  sidebar:
+    - id: enote
+      title: "ENote"
+      contents:
+        - href: note/index.qmd 
+        - href: enote/win.qmd
+          text : Windows Note
+        - href: enote/freebsd.qmd
+          text: FreeBSD Note
+        - href: enote/quarto.qmd
+          text: Quarto Note
+
+    - id: tutorials
+      title: "Tutorials"
+      style: "docked"
+      background: light
+      collapse-level: 2
+      contents: 
+        - href: teaching/python/index.qmd
+          text: Python
+        - href: teaching/db/index.qmd
+          text: Database
+
+       
+    - id: multimedia
+      title: "Multimedia"
+      contents:
+        - href: multimedia/video.qmd
+          text: "Teaching Video"
+        - href: multimedia/photo.qmd
+          text: "Photo "
+        
+    - id: blog
+      title: "Blog"
+      contents: 
+        - href: blog/index.qmd
+          text: "Elvis's Blog"
+
+  page-footer: 
+    background: light
+    left: "Copyright 2026, Elvis Hsieh" 
+    center:
+      - href: enote/index.qmd
+        text: Notes |
+      - href: teaching/index.qmd
+        text: Tutorial |
+      - href: blog/index.qmd
+        text: "Blog"
+    right: 
+      - icon: github
+        href: https://github.com/elvishsieh
+      - icon: threads
+        href: https://threads.com/@runnerhsieh 
+      - icon: facebook
+        href: https://facebook.com/@elvis.hsieh.10
+
+format:
+  html:
+    theme:
+      light: sandtone
+      dark: superhero
+    css: styles.css
+    toc: false
+    
+execute:
+  cache: true

@@ -1,0 +1,47 @@
+[
+  {
+    "objectID": "teaching/index.html",
+    "href": "teaching/index.html",
+    "title": "Tutorial Slides for Teaching",
+    "section": "",
+    "text": "This is totorial slides for teaching in 台中科技大學.\n\n\n\n Back to top"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Elvis Hsieh Personal Website",
+    "section": "",
+    "text": "This is a Elvis Hsieh website for teaching, setting, and Blog.\nTo learn more about my websites visit https://elvishsieh.github.io.\n\n\n\n Back to top"
+  },
+  {
+    "objectID": "enote/index.html",
+    "href": "enote/index.html",
+    "title": "Elvis Hsieh Notes",
+    "section": "",
+    "text": "This is a Elvis Hsieh Notes for setting, and Blog.\nTo learn more about my websites visit https://elvishsieh.github.io.\n\n\n\n Back to top"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site\n\n\n\n Back to top"
+  },
+  {
+    "objectID": "blog/index.html",
+    "href": "blog/index.html",
+    "title": "Elvis’s Personal Blog",
+    "section": "",
+    "text": "This is a Elvis Hsieh’s Blog.\nTo learn more about my websites visit https://elvishsieh.github.io.\n\n\n\n Back to top",
+    "crumbs": [
+      "Elvis's Blog"
+    ]
+  },
+  {
+    "objectID": "enote/quartoNote.html",
+    "href": "enote/quartoNote.html",
+    "title": "Quarto Notes",
+    "section": "",
+    "text": "Using Quarto to rebuild My slides for teaching\n\n\nReference\n\nHow to Make High Quality PDFs with Quarto and Typst\nCreating Custom Elements in PDF Reports with Quarto and Typst\nIntroduction to Machine Learning Systems\n\n\n\n\n\n Back to top"
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "about.qmd": {
+    "about.html": "fc2fab41"
+  },
+  "index.qmd": {
+    "index.html": "723e940c"
+  },
+  "teaching/db/index.qmd": {
+    "index.html": "b4d4effb"
+  },
+  "teaching/index.qmd": {
+    "index.html": "a355934a"
+  },
+  "teaching/python/01intro.qmd": {
+    "01intro.html": "765abd05"
+  },
+  "teaching/python/index.qmd": {
+    "index.html": "fd180dfb"
+  },
+  "blog/index.qmd": {
+    "index.html": "faa41fd8"
+  },
+  "enote/index.qmd": {
+    "index.html": "938f64e7"
+  },
+  "enote/quartoNote.qmd": {
+    "quartoNote.html": "a55d3955"
+  }
+}

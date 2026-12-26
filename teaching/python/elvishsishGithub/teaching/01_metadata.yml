@@ -1,0 +1,18 @@
+project:
+  type: website
+  output-dir: "../output"
+  render: 
+    - "teaching/python/*.qmd"
+    - "teaching/db/*.qmd"
+website:
+  sidebar:
+        - section: "Python Courses"         # Layer 2: Nested Folder Section
+          contents:
+            - teaching/python/index.qmd
+            - teaching/python/01intro.qmd
+
+format:
+  html: 
+    theme: superhero
+    menu: 
+search: false

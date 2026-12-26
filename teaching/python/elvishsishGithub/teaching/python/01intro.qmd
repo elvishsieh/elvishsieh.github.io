@@ -1,0 +1,31 @@
+---
+title: Introduction to Python
+---
+
+# What/Why is Python? 
+
+## What is Python?
+- Python is an **interpreted language**, which can save you considerable time during program development because **no compilation and linking** is necessary.
+- Python has efficient high-level data structures and a simple but effective approach to **object-oriented programming**.
+-  Python’s elegant syntax and dynamic typing, together with its interpreted nature, make it **an ideal language** for scripting and rapid application development **in many areas on most platforms**.
+
+## Why is Python?
+- Python is an **easy to learn, powerful programming language**.
+- The Python interpreter and the extensive standard library are **freely available in source or binary** form for all major platforms.
+- The Python interpreter is **easily extended with new functions and data types** implemented in C or C++ (or other languages callable from C).
+- Python supports **many free third party Python modules**, programs and tools, and additional documentation.
+
+# Python Interpreter
+
+## Using the Python Interpreter
+- Invoking the Interpreter
+	- **python filename.py**
+	- **./filename.py** in Unix-like systems whick is declared **PATH** of Python as following
+```{.python}
+#! /usr/bin/python
+# -*- coding: utf-8 -*-
+# program name: utf8.py
+print("Hello, world. 堃𤏩")
+```
+- Interactive Mode
+![](/images/python/interpreter.png)

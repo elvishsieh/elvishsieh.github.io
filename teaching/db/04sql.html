@@ -503,6 +503,24 @@ DROP COLUMN CITY, gender, Cell_phone; --- 欄位名稱不分大小寫
 - 請使用 DROP 指令刪除在前一個練習建立的 customers 資料表
 - 請使用 RENAME 指令把 customers_new Table 更名為 customers Table
 </script></section>
+<section data-markdown><script type="text/template">
+## Summary of DDL
+
+<pre><code data-trim>/* 建立資料表 */
+  CREATE TABLE [IF NOT EXISTS] [db_name].tbl_name (
+	col_name1 DATA_TYPE PRIMARY KEY, --- 設定為 Primary Key
+	col_name2 DATA_TYPE NOT NULL, --- 不可空值
+	col_name3 DATA_TYPE DEFAULT 0, --- 欄位預設值是 0
+	table_constraints --- 限制條件在進階的 SQL 詳細說明
+)
+/* 刪除資料表 */
+DROP TABLE tbl_name
+/* 加入欄位 */
+ALTER TABLE tbl_name ADD col_name1 DATA_TYPE, col_name2 DATA_TYPE
+/* 刪除欄位 */
+ALTER TABLE tbl_name DROP col_name1, col_name2, ...
+</code></pre>
+</script></section>
 </section><!--end block-->
 
 <section><!--start block-->
@@ -657,6 +675,28 @@ DELETE FROM del_customers
 </code></pre>
 </script></section>
 <section data-markdown><script type="text/template">
+## Summary of DML
+
+<pre><code data-trim>INSERT INTO table_name (column1, column3 , column2, ...)
+VALUES
+	(value1,value2 , ...),
+	(value1,value2 , ...),
+	...
+	(value1,value2 , ...);
+/* 更新資料 */
+UPDATE table_name
+SET column_1 = new_value_1,  column_2 = new_value_2, ...
+WHERE search_condition
+ORDER column_or_expression
+LIMIT row_count OFFSET offset;
+/* 刪除資料 */
+DELETE FROM table_name
+WHERE search_condition
+ORDER BY column_or_expression
+LIMIT row_count OFFSET offset;
+</code></pre>
+</script></section>
+<section data-markdown><script type="text/template">
 ## DML 實作練習
 - 請下載 [customers.sql](../src/db/customers.sql) 檔案，參照檔案 SQL 語法建立一個 del_customers 資料表
 - 請參照 customers.sql 的 INSERT INTO語法，**複製 6 筆資料插入到 del_customers 資料表**
@@ -771,7 +811,7 @@ ORDER BY customer_id
   FROM customers
   WHERE gender IN ('其他', '中性/非二元')
   ORDER BY customer_id -- 不寫就是使用預設的遞增順序排序
-  LIMIT 10 OFFSET 3 -- 位移 3 筆資料，從第 4 筆開始顯示，顯示 20 筆
+  LIMIT 10 OFFSET 3 -- 位移 3 筆資料，從第 4 筆開始顯示，顯示 10 筆
   </code></pre>
 - 查詢 customer_id 是 1002, 1005, 1015 的客戶所有資料
 <pre><code data-trim data-line-numbers>SELECT *
@@ -779,6 +819,27 @@ FROM customers
 WHERE customer_id IN (1002, 1005, 1015)
 ORDER BY customer_id
 </code></pre>
+</script></section>
+<section data-markdown><script type="text/template">
+## 限制 Query 顯示的筆數
+
+| 資料庫名稱 | SOL 語法 | 語法的位置 |
+| :--- | :--- | :--- |
+| **MySQL / PostgreSQL / SQLite** | `LIMIT 10` | At the end of the query |
+| **SQL Server (T-SQL)** | `SELECT TOP 10 ...` | Immediately after `SELECT` |
+||||
+<pre><code data-trim data-line-numbers>
+LIMIT 10             -- returns the first 10 rows (rows 1 - 10)
+LIMIT 10 OFFSET 3    -- returns rows  4 - 13
+LIMIT 3  OFFSET 20   -- returns rows 21 - 23
+LIMIT 3, 20          -- returns rows  4 - 23 (different from above!
+</code></pre>
+<pre><code data-trim data-line-numbers>SELECT TOP 10 訂單編號, Orders.商品編號, 商品名稱, 訂單日期, 購買數量
+-- SELECT 訂單編號, Orders.商品編號, 商品名稱, 訂單日期, 購買數量
+FROM Orders
+INNER JOIN Products ON Orders.商品編號 = Products.商品編號
+ORDER BY 訂單編號
+-- LIMIT 10;</code></pre>
 </script></section>
 <section data-markdown><script type="text/template">
 ## Summary of WHERE Clause(條款)
@@ -808,8 +869,20 @@ WHERE &lt;condiction_expression&gt;
 |||||
 </script></section>
 <section data-markdown><script type="text/template">
+## Aggregate(總計) Function
+
+| Function | SQLite | T-SQL |
+| :--- | :--- | :--- |
+| **Row Counting** | `COUNT(*)`, `COUNT(col)`, `COUNT(DISTINCT col)` | `COUNT(*)`, `COUNT(col)`, `COUNT(DISTINCT col)`, `COUNT_BIG(...)` |
+| **Summation** | `SUM(col)`, `TOTAL(col)` *(returns float `0.0` on empty)* | `SUM(col)` *(returns `NULL` on empty)* |
+| **Average** | `AVG(col)` *(always returns float)* | `AVG(col)` *(uses integer division on `INT` columns)* |
+| **Min / Max** | `MIN(col)`, `MAX(col)` | `MIN(col)`, `MAX(col)` |
+| **String Aggregation** | `GROUP_CONCAT(col, sep)`, `STRING_AGG(col, sep)` *(v3.44+)* | `STRING_AGG(col, sep) WITHIN GROUP (ORDER BY ...)` *(SQL 2017+)* |
+||||
+</script></section>
+<section data-markdown><script type="text/template">
 ## GROUP BY Clause
-- GROUP BY clause 是**把資料列相同值的資料集合再一起，可以做計算數量(count)、平均(average)或者其他彙總的運算**
+- GROUP BY clause 是**把指定資料欄位有相同值的資料集合再一起，可以做計算數量(count)、平均(average)或者其他彙總的運算**
   - 統計在資料表性別欄位中，男、女、其他、中性/非二元的人數
 <pre><code data-trim data-line-numbers>SELECT customer_id, name AS '姓名', gender AS '性別', COUNT(gender) AS '總計'
 FROM customers
@@ -836,20 +909,65 @@ HAVING city = '台中市'
 </script></section>
 <section data-markdown><script type="text/template">
 ## Example of Query (6/8)
+- **統計在資料表中各縣市所有姓'顧'的人數**
+<pre><code data-trim data-line-numbers>SELECT customer_id, name AS '姓名', city AS '居住地區', COUNT(name) AS '總計'
+FROM customers
+WHERE name LIKE '顧%'
+GROUP BY city
+</code></pre>
+- **統計資料表中住在五都所有姓'顧'的人數**
+<pre><code data-trim data-line-numbers>SELECT customer_id, name AS '姓名', city AS '居住地區', COUNT(name) AS '總計'
+FROM customers
+WHERE name LIKE '顧%'
+GROUP BY city
+HAVING city = '台北市' OR city = '新北市' OR city = '台中市' OR city = '台南市' OR city = '高雄市'
+</code></pre>
 </script></section>
 <section data-markdown><script type="text/template">
 ## Example of Query (7/8)
+- 請先下載 [products.sql](../src/db/products.sql), [orders.sql](../src/db/orders.sql) 2 個 SQL 的檔案
+- 請在 drill.db 資料庫中先執行 products.sql 建立 products 資料表，再執行 orders.sql 建立 orders 資料表
+<pre><code data-trim data-line-numbers>SELECT *, MIN(商品價格) AS 最低價商品 -- 查詢商品價格中最低價的商品
+FROM products;
+SELECT *, MAX(商品價格) AS 最高價商品 -- 查詢商品價格中最高價的商品
+FROM products;
+/* 依照商品編號遞增排序 */
+SELECT *
+FROM orders
+ORDER BY 商品編號;
+/* 計算商品編號 102 的總數量 */
+SELECT 商品編號 , SUM(購買數量) AS 總數量
+FROM orders
+WHERE 商品編號 = 102;
+</code></pre>
 </script></section>
 <section data-markdown><script type="text/template">
-## Example of Query (8/8)
+## Summary of DQL
+<pre><code data-trim>SELECT [DISTINCT] tbl.columu1 AS 'col_rename', tbl.column2, ...
+FROM table_name
+WHERE filter_expression
+/* 把指定資料欄位有相同值的資料集合再一起 */
+GROUP BY grouping_expressions
+    HAVING filter_expression
+/* 依照欄位順序及指定的規則排序 */
+ORDER BY ordering_expressions
+LIMIT digit_number, [digit_number]
+    OFFSET digit_number
+</code></pre>
+- [DISTINCT] 指定欄位中不相同值的資料(除去指定欄位中相同值的資料)
+- tbl.columu1 在指定資料表名稱的資料表內做查詢
+- OFFSET digit_number 是位移 digit_number 量，從 digit_number + 1 筆資料開始顯示
 </script></section>
 <section data-markdown><script type="text/template">
-# Query in Northwind
+# Query in 北風中文版
 </script></section>
 <section data-markdown><script type="text/template">
-## SQL language
+## DDL/DML/DQL in 北風中文版
+- 在 MS SQL Server 中建立一個名為**北風中文版**的資料庫
+  - 下載並執行 [NorthwindChinese.sql](../src/db/NorthwindChinese.sql) SQL 指令
+
 <pre><code data-trim data-line-numbers>SELECT *
-FROM tbl_customers;
+FROM Customers;
 --- This is comment
 SELECT customer_id, ship_name, ship_address, ship_city, ship_region
 FROM Orders
@@ -859,61 +977,24 @@ SELECT customer_id, ship_name, ship_address, ship_city, ship_region
 FROM Orders
 WHERE ship_city = '台中市' AND ship__region = '中港';
 --- Thia is comment
-UPDATE tbl_customers
+UPDATE Customers
 SET country 'TW'
 WHERE city = '台中市' AND region = '中港區';
 </code></pre>
 </script></section>
 <section data-markdown><script type=atext/template">
 ## NULL is not 'NULL'(1/2)
-<pre><code data-trim data-line-numbers>UPDATE tbl_customers
+<pre><code data-trim data-line-numbers>UPDATE Customers
 SET country = Null
 WHERE city = '台中市' AND region = '中港區';</code></pre>
 ![](/images/db/null.png)
 </script></section>
 <section data-markdown><script type="text/template">
 ## NULL is not 'NULL'(2/2)
-<pre><code data-trim data-line-numbers>UPDATE tbl_customers
+<pre><code data-trim data-line-numbers>UPDATE Customers
 SET country = 'Null'
 WHERE city = '台中市' AND region = '中港區';</code></pre>
 ![](/images/db/null2.png)
-</script></section>
-<section data-markdown><script type="text/template">
-## 限制 Query 顯示的筆數
-
-| 資料庫名稱 | SOL 語法 | 語法的位置 |
-| :--- | :--- | :--- |
-| **MySQL / PostgreSQL / SQLite** | `LIMIT 10` | At the end of the query |
-| **SQL Server (T-SQL)** | `SELECT TOP 10 ...` | Immediately after `SELECT` |
-| **Oracle (12c and newer)** | `FETCH FIRST 10 ROWS ONLY` | At the end of the query |
-||||
-<pre><code data-trim data-line-numbers>SELECT TOP 10 訂單編號, Orders.商品編號, 商品名稱, 訂單日期, 購買數量
--- SELECT 訂單編號, Orders.商品編號, 商品名稱, 訂單日期, 購買數量
-FROM Orders
-INNER JOIN Products ON Orders.商品編號 = Products.商品編號
-ORDER BY 訂單編號
--- LIMIT 10;</code></pre>
-</script></section>
-<section data-markdown><script type="text/template">
-## Summary of DML(1/5)
-<pre><code data-trim data-line-numbers>SELECT [DISTINCT] select_heading
-    FROM source_tables
-    WHERE filter_expression
-    GROUP BY grouping_expressions
-        HAVING filter_expression
-    ORDER BY ordering_expressions
-    LIMIT count
-        OFFSET count
-</code></pre>
-</script></section>
-<section data-markdown><script type="text/template">
-## Summary of DML(2/5)
-<pre><code data-trim data-line-numbers>
-LIMIT 10             -- returns the first 10 rows (rows 1 - 10)
-LIMIT 10 OFFSET 3    -- returns rows  4 - 13
-LIMIT 3  OFFSET 20   -- returns rows 21 - 23
-LIMIT 3, 20          -- returns rows  4 - 23 (different from above!
-</code></pre>
 </script></section>
 </section><!--end block-->
 

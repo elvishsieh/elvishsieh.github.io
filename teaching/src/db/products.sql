@@ -1,4 +1,4 @@
-﻿CREATE TABLE Products (
+﻿CREATE TABLE products (
     商品編號 INTEGER PRIMARY KEY NOT NULL,
     商品名稱 VARCHAR(100) NOT NULL,
     商品分類 VARCHAR(50),
@@ -6,7 +6,7 @@
     庫存數量 INT DEFAULT 100
 );
 
-INSERT INTO Products (商品編號, 商品名稱, 商品分類, 商品價格, 庫存數量) VALUES
+INSERT INTO products (商品編號, 商品名稱, 商品分類, 商品價格, 庫存數量) VALUES
     (101, '台灣富士蘋果', '生鮮水果', 30, 100),
     (102, '有機高山香蕉', '生鮮水果', 15, 120),
     (103, '旗艦款智慧手機', '3C電子', 25000, 50),

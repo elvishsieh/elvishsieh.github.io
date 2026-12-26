@@ -1,4 +1,4 @@
-﻿CREATE TABLE Orders(
+﻿CREATE TABLE orders(
     訂單編號 INTEGER PRIMARY KEY NOT NULL,
     商品編號 INT,
     訂單日期 DATE,
@@ -6,7 +6,7 @@
     FOREIGN KEY (商品編號) REFERENCES Products(商品編號)
 );
 
-INSERT INTO Orders VALUES
+INSERT INTO orders VALUES
 (2001, 101, '2026-10-01', 5),
 (2002, 102, '2026-10-01', 10),
 (2003, 101, '2026-10-02', 2),

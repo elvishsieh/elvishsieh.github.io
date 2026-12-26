@@ -1,0 +1,17 @@
+---
+title: "Quarto Notes"
+format:
+  html:
+    theme: # boostrap switch themes - 
+      light: sandtone
+      dark: superhero
+---
+# Using Quarto to rebuild My slides for teaching
+
+# Reference
+- [How to Make High Quality PDFs with Quarto and Typst](https://www.youtube.com/watch?v=craiBTTCeWk)
+- [Creating Custom Elements in PDF Reports with Quarto and Typst](https://www.youtube.com/watch?v=iZbVZ2O5AO8)
+- [Introduction to Machine Learning Systems](https://mlsysbook.ai/)
+- [Stanford CME295 Transformers & LLMs | Autumn 2026](https://www.youtube.com/watch?v=114i2Kz-LZA)
+- [手擀麵，筋道好吃，兩點就能做好，水面比例，揉麵時機掌握好，肯定能輕鬆成功](https://www.youtube.com/watch?v=4NjCWeDHLQY)
+- [ox-quarto:export ort to .qmd](https://github.com/jrgant/ox-quarto)

@@ -1,0 +1,19 @@
+format:
+  revealjs:
+    navigation-mode: vertical
+    controls: true
+    controls-layout: bottom-right
+    mouseWheel: true
+    code-fold: false
+    slide-number: true
+    css: /styles.css
+    theme: black # beige,blood,dark,default,dracula,league,moon,night,serif,simple,sky,solarized
+    menu: true
+    progress: true
+    math: true
+    notes: true
+    chalkboard: true
+    toc: false
+    #revealjs-plugins:
+    #  - toolbar
+search: false
