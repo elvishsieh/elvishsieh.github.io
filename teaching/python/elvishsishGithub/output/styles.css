@@ -1,9 +1,0 @@
-/* css styles */
-.reveal .slide-number {
-  position: absolute !important;
-  display: block !important;
-  right: 2.2em !important;
-  bottom: 2.8em !important;
-  z-index: 31 !important;
-  background-color: rgba(188, 122, 207, 0.4) !important;
-}

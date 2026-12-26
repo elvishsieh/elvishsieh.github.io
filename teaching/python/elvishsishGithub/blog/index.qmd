@@ -1,7 +1,0 @@
----
-title: "Elvis's Personal Blog"
----
-
-This is a Elvis Hsieh's Blog.
-
-To learn more about my websites visit <https://elvishsieh.github.io>.
